@@ -1,6 +1,6 @@
 # STIK-PTIK Academic Portal
 
-A frontend-only Learning Management System (LMS) dashboard built with plain HTML, CSS and JavaScript. No framework, no build step and no backend.
+A frontend template for a Learning Management System (LMS) dashboard, built entirely with HTML, CSS and JavaScript. No framework, no build step and no backend.
 
 ## Features
 
@@ -51,13 +51,7 @@ stik-lms/
    cd stik-lms
    ```
 
-2. Start a local server (or use the Live Server extension in VS Code).
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-3. Open <http://localhost:8000/pages/lecturer/dashboard.html>.
+2. Open `pages/lecturer/dashboard.html` in your browser. No installation is needed.
 
 ## Adding a New Page
 
@@ -76,7 +70,9 @@ pageRenderers.push(renderYourPage);
 
 The new page needs the same sidebar and header markup as the dashboard.
 
-## Current Limitations
+## Template Notes
+
+This is a frontend template only, so connect it to your own backend before real use.
 
 - All data is sample data written in the JavaScript files.
 - Changes such as new announcements and checked deadlines are lost on reload. Only the language and theme are saved.
