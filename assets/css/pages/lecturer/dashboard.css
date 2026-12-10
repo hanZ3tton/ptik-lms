@@ -1,0 +1,720 @@
+/* ===== Lecturer dashboard ===== */
+
+/* ================= Hero: timetable ================= */
+
+.timetable {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 18px 20px 16px;
+}
+
+.tt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tt-head h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tt-scroll {
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+.tt {
+  --label-w: 150px;
+  min-width: 760px;
+  position: relative;
+}
+
+.tt-ruler,
+.tt-lane {
+  display: grid;
+  grid-template-columns: var(--label-w) 1fr;
+}
+
+.tt-scale {
+  position: relative;
+  height: 22px;
+}
+.tt-scale span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.tt-scale span:first-child {
+  transform: none;
+}
+.tt-scale span:last-child {
+  transform: translateX(-100%);
+}
+
+.tt-lane {
+  min-height: 62px;
+  border-top: 1px solid var(--rule);
+}
+.tt-lane:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.tt-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 12px;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--paper);
+}
+.tt-label i {
+  width: 4px;
+  align-self: stretch;
+  margin: 10px 0;
+  border-radius: 2px;
+  background: var(--c);
+}
+.tt-label strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.tt-label span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.tt-track {
+  position: relative;
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+  background-size: calc(100% / 14) 100%;
+}
+
+.slot {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  min-width: 0;
+  padding: 5px 8px 5px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 15%, var(--paper));
+  box-shadow: inset 3px 0 0 var(--c);
+  color: var(--ink);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.slot b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot:hover {
+  background: color-mix(in srgb, var(--c) 25%, var(--paper));
+}
+.slot.is-done {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--paper) 0 6px,
+    var(--greige-wash) 6px 12px
+  );
+  box-shadow: inset 3px 0 0 var(--rule-2);
+}
+.slot.is-done b,
+.slot.is-done span {
+  color: var(--ink-3);
+}
+.slot.is-now {
+  box-shadow:
+    inset 3px 0 0 var(--c),
+    0 0 0 2px var(--gold);
+}
+.slot[aria-pressed="true"] {
+  box-shadow:
+    inset 3px 0 0 var(--c),
+    0 0 0 2px var(--ink);
+}
+
+.tt-now {
+  position: absolute;
+  top: 22px;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 1;
+}
+.tt-now span {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-detail {
+  margin-top: 12px;
+  min-height: 21px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.tt-detail strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.tt-detail .tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tag.now {
+  background: var(--gold-wash);
+  color: var(--warn);
+}
+.tag.next {
+  background: var(--accent-wash);
+  color: var(--accent-dark);
+}
+.tag.done {
+  background: var(--field);
+  color: var(--ink-2);
+}
+
+/* ================= Figures strip ================= */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 26px 0 26px;
+}
+.figure {
+  padding: 2px 24px;
+  border-left: 1px solid var(--rule-2);
+}
+.figure:first-child {
+  padding-left: 4px;
+  border-left: 0;
+}
+.figure dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.figure dd {
+  margin: 0;
+}
+.figure .value {
+  display: block;
+  margin: 2px 0 2px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.figure .sub {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.figure .sub a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.delta {
+  font-weight: 700;
+}
+.delta.up {
+  color: var(--good);
+}
+.delta.down {
+  color: var(--bad);
+}
+
+/* ================= Panels grid ================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Attendance ---------- */
+
+.att-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.range-row {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.range-row[hidden] {
+  display: none;
+}
+.range-row select {
+  margin-left: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 13px;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 20px 0 6px;
+}
+.chart-avg {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.chart-avg strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.view-toggle {
+  display: inline-flex;
+  gap: 2px;
+}
+.view-btn {
+  border: 0;
+  background: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.view-btn[aria-pressed="true"] {
+  background: var(--greige-wash);
+  color: var(--ink);
+}
+
+.chart-wrap {
+  position: relative;
+}
+.chart-wrap[hidden] {
+  display: none;
+}
+.chart {
+  display: block;
+  width: 100%;
+  height: 260px;
+  overflow: visible;
+}
+.chart text {
+  font-family: var(--font);
+  font-size: 11.5px;
+  fill: var(--ink-3);
+}
+.chart .grid line {
+  stroke: var(--grid);
+}
+.chart .baseline {
+  stroke: var(--rule-2);
+}
+.chart .threshold {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.chart text.threshold-label {
+  fill: var(--ink-2);
+  font-weight: 700;
+}
+.chart .bar {
+  fill: var(--accent);
+}
+.chart .bar.below {
+  fill: url(#belowHatch);
+}
+.chart .hit {
+  fill: transparent;
+}
+.chart .col:hover .hit,
+.chart .col.hot .hit {
+  fill: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.chart .col:focus {
+  outline: none;
+}
+.chart .col:focus-visible .hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.chart text.val {
+  fill: var(--ink);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chart-legend b {
+  font-weight: 500;
+}
+.chart-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.chart-legend i.hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--accent) 0 2px,
+    var(--greige) 2px 5px
+  );
+}
+.chart-legend i.line {
+  height: 0;
+  border-top: 2px dashed var(--ink-2);
+  border-radius: 0;
+  background: none;
+}
+
+.chart-tip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.chart-tip b {
+  font-size: 14px;
+}
+
+#chartTable {
+  margin-top: 8px;
+}
+
+/* ---------- Announcements ---------- */
+
+.ann-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ann-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+.ann-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.ann-list h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ann-list p {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ann-list .ann-meta {
+  margin-top: 6px;
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.ann-list .ann-meta .aud {
+  color: var(--accent);
+  font-weight: 600;
+}
+.ann-list li.fresh {
+  animation: fresh 1.4s var(--ease);
+}
+@keyframes fresh {
+  from {
+    background: var(--gold-wash);
+  }
+}
+.ann-empty {
+  padding: 8px 0 4px;
+}
+.ann-empty p {
+  -webkit-line-clamp: unset;
+  margin-bottom: 12px;
+}
+
+/* ---------- Follow-up table ---------- */
+
+.risk-table td:first-child b {
+  display: block;
+  font-weight: 700;
+}
+.risk-table td:first-child span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.prog {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.prog i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* ---------- Deadlines ---------- */
+
+.deadlines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.deadlines li {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+.deadlines li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.deadlines input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.deadlines label {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.deadlines label span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.deadlines li.checked label {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+.due {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink-3);
+  padding-top: 1px;
+}
+.due.soon {
+  color: var(--warn);
+}
+.due.overdue {
+  color: var(--bad);
+}
+
+/* ---------- Students by program ---------- */
+
+.program-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.program-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  font-size: 13px;
+}
+.program-list b {
+  font-weight: 600;
+}
+.program-list .count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.program-list .bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--greige-wash);
+  overflow: hidden;
+}
+.program-list .bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+/* Theme transition */
+.timetable {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+@media (max-width: 1180px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  .figure:nth-child(3) {
+    padding-left: 4px;
+    border-left: 0;
+  }
+  .stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .tt {
+    --label-w: 104px;
+  }
+  .timetable {
+    padding: 16px 14px;
+  }
+}
+
+/* Grid children may shrink below their content width (prevents panel overflow on phones). */
+.grid > *,
+.stack > * {
+  min-width: 0;
+}
+
+/* Keep the empty ruler corner above the scrolling hour labels. */
+.tt-ruler > div:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--paper);
+}
+
+@media (max-width: 720px) {
+  .att-controls {
+    align-items: stretch;
+  }
+  .range-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Let the follow-up table scroll sideways on phones instead of squeezing names. */
+.risk-table {
+  min-width: 560px;
+}
+.risk-table td:first-child {
+  white-space: nowrap;
+}
+
+.chart .hatch-bg {
+  fill: var(--greige);
+}
+.chart .hatch-fg {
+  fill: var(--accent);
+}

@@ -1,0 +1,170 @@
+/* =========================================================
+   STIK-PTIK Academic Portal
+   Palette (from the brand reference): Bordeaux Terracotta (action),
+   Stone Greige (secondary), polished gold (highlights), blush cream (field).
+   Program colours are drawn from the same four families, and every lane
+   also carries a text label, so identity never relies on colour alone.
+   Dark mode re-steps every token.
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+  --rail-w: 252px;
+
+  --field: #efe0d7; /* blush cream */
+  --paper: #fbf4ef;
+  --ink: #2b1814;
+  --ink-2: #67503f;
+  --ink-3: #83705f;
+  --rule: #e3d3c8;
+  --rule-2: #cdbaad;
+  --grid: #ead9ce;
+  --on-ink: #ffffff;
+  --on-gold: #2b1814;
+
+  --accent: #86281d; /* Bordeaux Terracotta */
+  --accent-solid: #86281d;
+  --accent-dark: #661710;
+  --accent-wash: #f3dfd8;
+  --greige: #ac9a8e; /* Stone Greige */
+  --greige-deep: #7d6c60;
+  --greige-wash: #e8dcd3;
+  --gold: #c08f35; /* polished gold */
+  --gold-wash: #f5e5c6;
+  --toast-action: #e9bd6a;
+
+  /* programs (identity only): one per palette family, always paired with a text label */
+  --p-bintara: #86281d;
+  --p-s1: #c08f35;
+  --p-s2: #7d6c60;
+  --p-s3: #3f2a25;
+
+  /* status (reserved, always with icon or text) */
+  --good: #35683a;
+  --good-wash: #e3eedd;
+  --warn: #85500a;
+  --warn-wash: #f8ebcf;
+  --bad: #b2372c;
+  --bad-wash: #f9e2dc;
+
+  --shadow: rgba(43, 24, 20, 0.14);
+  --scrim: rgba(43, 24, 20, 0.45);
+
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Dark mode: its own steps from the same hues, not an automatic flip. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --field: #1b1311;
+  --paper: #261b18;
+  --ink: #f4e8e0;
+  --ink-2: #cfbcae;
+  --ink-3: #a39083;
+  --rule: #3b2c27;
+  --rule-2: #4f3e37;
+  --grid: #30241f;
+  --on-ink: #1b1311;
+  --on-gold: #1b1311;
+
+  --accent: #e08a79;
+  --accent-solid: #a63c2d;
+  --accent-dark: #8a3024;
+  --accent-wash: #3d2420;
+  --greige: #8f8074;
+  --greige-deep: #b3a396;
+  --greige-wash: #32261f;
+  --gold: #dcae4e;
+  --gold-wash: #3b2f1b;
+  --toast-action: #86281d;
+
+  --p-bintara: #d9705f;
+  --p-s1: #dcae4e;
+  --p-s2: #b3a396;
+  --p-s3: #ead8c6;
+
+  --good: #86c48f;
+  --good-wash: #1f3324;
+  --warn: #e3a94f;
+  --warn-wash: #3a2c16;
+  --bad: #f08c80;
+  --bad-wash: #3e201c;
+
+  --shadow: rgba(0, 0, 0, 0.5);
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--field);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+svg {
+  flex: none;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Theme transition */
+body {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
