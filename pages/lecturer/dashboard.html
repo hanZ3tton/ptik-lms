@@ -4,13 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>STIK-PTIK Academic Portal</title>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/layout.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link
+      rel="stylesheet"
+      href="../../assets/css/pages/lecturer/dashboard.css"
+    />
+
+    <!-- Set the theme before first paint to avoid a flash -->
     <script>
       (function () {
         var saved = localStorage.getItem("lms-theme");
@@ -23,10 +35,12 @@
   </head>
   <body>
     <!--
-    Text is translated by script.js. Elements carry:
-      data-i18n="key"                 -> textContent
-      data-i18n-attr="attr:key;..."   -> attributes (placeholder, aria-label, title)
-  -->
+      Text is translated by assets/js/main.js:
+        data-i18n="key"               -> textContent
+        data-i18n-attr="attr:key;..." -> attributes (placeholder, aria-label, title)
+    -->
+
+    <!-- ============ Icon sprite ============ -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol id="i-chevron" viewBox="0 0 24 24">
@@ -132,7 +146,7 @@
             <svg aria-hidden="true"><use href="#i-home" /></svg>
             <span data-i18n="dashboard">Dashboard</span>
           </a>
-          <!-- Groups are rendered from MENU in script.js -->
+          <!-- Groups are rendered from MENU in main.js -->
           <div id="navGroups"></div>
           <div class="nav-split"></div>
           <a href="#" class="nav-link">
@@ -243,7 +257,7 @@
           </div>
         </header>
 
-        <!-- Hero: today's timetable -->
+        <!-- Today's timetable -->
         <section class="timetable" aria-labelledby="ttTitle">
           <div class="tt-head">
             <h2 id="ttTitle" data-i18n="timetable">Today's timetable</h2>
@@ -274,12 +288,12 @@
               <h2 id="attTitle" data-i18n="attendancePct">Attendance</h2>
               <div class="panel-tools">
                 <button type="button" class="ghost-btn" id="exportBtn">
-                  <svg aria-hidden="true"><use href="#i-download" /></svg
-                  ><span data-i18n="export">Export</span>
+                  <svg aria-hidden="true"><use href="#i-download" /></svg>
+                  <span data-i18n="export">Export</span>
                 </button>
                 <button type="button" class="ghost-btn" id="exportRawBtn">
-                  <svg aria-hidden="true"><use href="#i-download" /></svg
-                  ><span data-i18n="exportRaw">Export raw data</span>
+                  <svg aria-hidden="true"><use href="#i-download" /></svg>
+                  <span data-i18n="exportRaw">Export raw data</span>
                 </button>
               </div>
             </div>
@@ -296,36 +310,28 @@
                 id="rangeSeg"
                 data-i18n-attr="aria-label:periodType"
               >
-                <label
-                  ><input
-                    type="radio"
-                    name="range"
-                    value="month"
-                    checked
-                  /><span data-i18n="byMonth">Last 6 months</span></label
-                >
-                <label
-                  ><input type="radio" name="range" value="semester" /><span
-                    data-i18n="bySemester"
-                    >By semester</span
-                  ></label
-                >
-                <label
-                  ><input type="radio" name="range" value="range" /><span
-                    data-i18n="byRange"
-                    >Custom range</span
-                  ></label
-                >
+                <label>
+                  <input type="radio" name="range" value="month" checked />
+                  <span data-i18n="byMonth">Last 6 months</span>
+                </label>
+                <label>
+                  <input type="radio" name="range" value="semester" />
+                  <span data-i18n="bySemester">By semester</span>
+                </label>
+                <label>
+                  <input type="radio" name="range" value="range" />
+                  <span data-i18n="byRange">Custom range</span>
+                </label>
               </div>
               <div class="range-row" id="rangeRow" hidden>
-                <label
-                  ><span data-i18n="from">From</span>
-                  <select id="rangeFrom"></select
-                ></label>
-                <label
-                  ><span data-i18n="to">To</span>
-                  <select id="rangeTo"></select
-                ></label>
+                <label>
+                  <span data-i18n="from">From</span>
+                  <select id="rangeFrom"></select>
+                </label>
+                <label>
+                  <span data-i18n="to">To</span>
+                  <select id="rangeTo"></select>
+                </label>
               </div>
             </div>
 
@@ -368,10 +374,10 @@
               <div class="chart-tip" id="chartTip" hidden></div>
               <div class="chart-legend">
                 <span><i></i><b data-i18n="meetsMin">Meets minimum</b></span>
-                <span
-                  ><i class="hatch"></i
-                  ><b data-i18n="belowMin">Below minimum</b></span
-                >
+                <span>
+                  <i class="hatch"></i>
+                  <b data-i18n="belowMin">Below minimum</b>
+                </span>
                 <span><i class="line"></i><b id="legendMinLabel"></b></span>
               </div>
             </div>
@@ -379,18 +385,18 @@
           </section>
 
           <!-- Announcements -->
-          <section class="panel" aria-labelledby="annTitle">
+          <section class="panel" aria-labelledby="annHeading">
             <div class="panel-head">
-              <h2 id="annTitle" data-i18n="announcements">Announcements</h2>
+              <h2 id="annHeading" data-i18n="announcements">Announcements</h2>
               <button type="button" class="ghost-btn" id="newAnnouncementBtn">
-                <svg aria-hidden="true"><use href="#i-plus" /></svg
-                ><span data-i18n="newShort">New</span>
+                <svg aria-hidden="true"><use href="#i-plus" /></svg>
+                <span data-i18n="newShort">New</span>
               </button>
             </div>
             <ul class="ann-list" id="annList"></ul>
           </section>
 
-          <!-- Follow-up -->
+          <!-- Students to follow up -->
           <section class="panel follow" aria-labelledby="riskTitle">
             <div class="panel-head">
               <div>
@@ -484,7 +490,7 @@
       </main>
     </div>
 
-    <!-- New announcement dialog -->
+    <!-- ============ New announcement dialog ============ -->
     <dialog
       class="dialog"
       id="announcementDialog"
@@ -533,8 +539,11 @@
       </form>
     </dialog>
 
+    <!-- ============ Toasts ============ -->
     <div class="toast-stack" id="toasts" aria-live="polite"></div>
 
-    <script src="script.js"></script>
+    <!-- ============ Scripts (main.js must load first) ============ -->
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/pages/lecturer/dashboard.js"></script>
   </body>
 </html>
