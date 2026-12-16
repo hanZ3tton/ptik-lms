@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-assets-root="assets">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,15 +12,8 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="stylesheet" href="assets/css/pages/public/landing.css" />
-    <script>
-      (function () {
-        var saved = localStorage.getItem("lms-theme");
-        var dark = saved
-          ? saved === "dark"
-          : window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
-      })();
-    </script>
+    <script src="assets/js/core/lms-storage.js"></script>
+    <script src="assets/js/core/theme-init.js"></script>
   </head>
   <body>
     <header class="top wrap">

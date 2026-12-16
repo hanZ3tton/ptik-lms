@@ -819,7 +819,7 @@ function renderChart() {
               (p) => `
             <tr><td>${esc(p.label)}</td>
             <td class="num">${p.note ? "–" : pct(p.value)}</td>
-            <td>${p.note ? esc(p.note) : p.value < MIN_ATTENDANCE ? `<span class="status bad"><svg aria-hidden="true"><use href="#i-alert"/></svg>${t("belowMin")}</span>` : t("meetsMin")}</td></tr>`,
+            <td>${p.note ? esc(p.note) : p.value < MIN_ATTENDANCE ? `<span class="status bad"><svg aria-hidden="true"><use href="${LmsIcons.href("i-alert")}"/></svg>${t("belowMin")}</span>` : t("meetsMin")}</td></tr>`,
             )
             .join("")}
           </tbody>`;
@@ -983,7 +983,7 @@ function renderRisk() {
             <tr>
               <td><b>${esc(s.name)}</b><span>NIM ${esc(s.nim)}</span></td>
               <td><span class="prog" style="--c:${p.color}"><i></i>${esc(p.short)}</span></td>
-              <td class="num"><span class="status ${s.attendance < 65 ? "bad" : "warn"}"><svg aria-hidden="true"><use href="#i-alert"/></svg>${s.attendance}%</span></td>
+              <td class="num"><span class="status ${s.attendance < 65 ? "bad" : "warn"}"><svg aria-hidden="true"><use href="${LmsIcons.href("i-alert")}"/></svg>${s.attendance}%</span></td>
               <td class="num">${s.absences}</td>
               <td class="num"><button type="button" class="small-btn" data-nim="${esc(s.nim)}" ${s.reminded ? "disabled" : ""}>${s.reminded ? t("reminderSent") : t("sendReminder")}</button></td>
             </tr>`;

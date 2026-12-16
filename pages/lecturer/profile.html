@@ -1,1052 +1,213 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html
+    lang="en"
+    data-assets-root="../../assets"
+    data-icons-sprite="../../assets/icons/sprite.svg"
+    data-logout-href="../../index.html"
+  >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Profile – STIK-PTIK Academic Portal</title>
+    <title>My profile – STIK-PTIK Academic Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <style>
-      .brand-crest img,
-      .id-crest img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-    }
-      /* =====================================================================
-         STIK-PTIK Academic Portal — BINUSMAYA Profile Layout
-         ===================================================================== */
-      :root {
-        --top-h: 72px;
-        --side-w: 272px;
-        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-
-        /* Warm Espresso Dark Palette (matches STIK-PTIK Dashboard) */
-        --bg: #181413;
-        --surface: #211c1a;
-        --surface-2: #2a2421;
-        --surface-3: #332c28;
-        --rule: #342d2a;
-        --rule-2: #453c38;
-
-        --ink: #f4f0ec;
-        --ink-2: #c9c0b8;
-        --ink-3: #8e847d;
-
-        /* Accents */
-        --gold: #e5b869;
-        --gold-strong: #d4a24c;
-        --gold-tint: rgba(229, 184, 105, 0.14);
-        --coral: #e07a7a;
-        --banner-top: #3a171a;
-        --banner-bot: #681c22;
-        --crimson: #8c1d24;
-
-        --pill-bg: #f4f0ec;
-        --pill-ink: #181413;
-        --good: #73b778;
-        --good-tint: rgba(115, 183, 120, 0.15);
-        --warn: #e09f3e;
-        --bad: #e06c6c;
-        --shadow: rgba(0, 0, 0, 0.42);
-        --scrim: rgba(10, 8, 7, 0.65);
-      }
-
-      [data-theme="light"] {
-        --bg: #f5f3f0;
-        --surface: #ffffff;
-        --surface-2: #f0ece6;
-        --surface-3: #e6e0d8;
-        --rule: #e3ddd5;
-        --rule-2: #d3cbc1;
-
-        --ink: #1e1917;
-        --ink-2: #4d4540;
-        --ink-3: #7d736c;
-
-        --gold: #b87e22;
-        --gold-strong: #9e6916;
-        --gold-tint: rgba(184, 126, 34, 0.12);
-        --coral: #a32027;
-        --banner-top: #5c1419;
-        --banner-bot: #8c1d24;
-        --crimson: #8c1d24;
-
-        --pill-bg: #1e1917;
-        --pill-ink: #ffffff;
-        --good: #2b8a3e;
-        --good-tint: #ebfbee;
-        --warn: #d97706;
-        --bad: #c92a2a;
-        --shadow: rgba(24, 18, 14, 0.1);
-        --scrim: rgba(24, 18, 14, 0.45);
-      }
-
-      *, *::before, *::after { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; }
-      body {
-        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-        line-height: 1.5;
-        -webkit-font-smoothing: antialiased;
-      }
-      h1, h2, h3, p { margin: 0; }
-      button, input, select, textarea { font: inherit; color: inherit; }
-      [hidden] { display: none !important; }
-
-      .ic {
-        width: 19px;
-        height: 19px;
-        flex: none;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      /* ================= Top Bar ================= */
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        height: var(--top-h);
-        padding: 0 24px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        background: var(--surface);
-        border-bottom: 1px solid var(--rule);
-      }
-      .icon-btn {
-        width: 38px;
-        height: 38px;
-        display: grid;
-        place-items: center;
-        border: 1px solid var(--rule-2);
-        border-radius: 10px;
-        background: var(--surface-2);
-        color: var(--ink-2);
-        cursor: pointer;
-        transition: 0.15s;
-      }
-      .icon-btn:hover { background: var(--surface-3); color: var(--ink); }
-      .menu-btn svg { width: 22px; height: 22px; stroke: none; }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        text-decoration: none;
-        color: var(--ink);
-      }
-      .brand-crest {
-        width: 38px;
-        height: 38px;
-        display: grid;
-        place-items: center;
-        border-radius: 10px;
-        background: var(--surface-2);
-        border: 1px solid var(--rule-2);
-        color: var(--gold);
-      }
-      .brand-text strong { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.15; }
-      .brand-text small { display: block; font-size: 11.5px; color: var(--ink-3); }
-
-      .top-sep { width: 1px; height: 28px; background: var(--rule-2); margin: 0 2px; }
-      .page-title {
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: 0.6px;
-        text-transform: uppercase;
-        color: var(--ink-2);
-      }
-
-      .top-tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-
-      .btn-ghost {
-        height: 38px;
-        padding: 0 14px;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        border: 1px solid var(--rule-2);
-        border-radius: 10px;
-        background: var(--surface-2);
-        color: var(--ink);
-        font-size: 13.5px;
-        font-weight: 600;
-        text-decoration: none;
-        cursor: pointer;
-        transition: 0.15s;
-      }
-      .btn-ghost:hover { background: var(--surface-3); }
-
-      .btn-gold {
-        height: 40px;
-        padding: 0 18px;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 0;
-        border-radius: 10px;
-        background: var(--gold);
-        color: #181413;
-        font-size: 13.5px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.15s;
-      }
-      .btn-gold:hover { background: var(--gold-strong); }
-
-      /* EN | ID Pill Switcher (matches dashboard screenshot) */
-      .lang-pill {
-        display: inline-flex;
-        padding: 3px;
-        border: 1px solid var(--rule-2);
-        border-radius: 10px;
-        background: var(--surface-2);
-      }
-      .lang-opt {
-        height: 30px;
-        padding: 0 11px;
-        border: 0;
-        border-radius: 7px;
-        background: transparent;
-        color: var(--ink-2);
-        font-size: 12.5px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.15s;
-      }
-      .lang-opt[aria-pressed="true"] {
-        background: var(--pill-bg);
-        color: var(--pill-ink);
-      }
-
-      [data-theme="dark"] .theme-btn .moon,
-      [data-theme="light"] .theme-btn .sun { display: none; }
-
-      .avatar {
-        border-radius: 50%;
-        background: var(--surface-3);
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        color: var(--gold);
-      }
-      .avatar svg, .id-photo svg { width: 52%; height: 52%; }
-      .avatar img, .id-photo img { width: 100%; height: 100%; object-fit: cover; }
-      .top-avatar { width: 38px; height: 38px; border: 1px solid var(--rule-2); }
-
-      /* ================= Shell & Sidebar ================= */
-      .shell {
-        display: grid;
-        grid-template-columns: var(--side-w) minmax(0, 1fr);
-        min-height: calc(100vh - var(--top-h));
-        transition: grid-template-columns 0.22s var(--ease);
-      }
-      .shell.side-hidden { grid-template-columns: 0 minmax(0, 1fr); }
-
-      .sidebar {
-        position: sticky;
-        top: var(--top-h);
-        align-self: start;
-        width: var(--side-w);
-        height: calc(100vh - var(--top-h));
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding: 20px 14px;
-        overflow-y: auto;
-        background: var(--surface);
-        border-right: 1px solid var(--rule);
-        transition: transform 0.22s var(--ease), visibility 0.22s;
-      }
-      .shell.side-hidden .sidebar { transform: translateX(-100%); visibility: hidden; }
-
-      /* BINUSMAYA-style Role Card */
-      .role-card {
-        min-height: 168px;
-        padding: 16px 18px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        border-radius: 12px;
-        background: linear-gradient(155deg, var(--banner-top), var(--surface-2));
-        border: 1px solid var(--rule-2);
-        color: #f4f0ec;
-      }
-      .role-head { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 500; opacity: 0.92; }
-      .role-badge {
-        width: 28px;
-        height: 28px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.14);
-        color: var(--gold);
-      }
-      .role-badge svg { width: 16px; height: 16px; }
-      .role-meta strong { display: block; font-size: 18px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; color: #fff; }
-      .role-meta span { display: block; font-size: 13px; color: #d8cfc8; line-height: 1.45; }
-
-      .side-nav {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding-top: 10px;
-        border-top: 1px solid var(--rule);
-      }
-      .side-footer {
-        margin-top: auto;
-        padding-top: 12px;
-        border-top: 1px solid var(--rule);
-      }
-      .nav-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-height: 44px;
-        padding: 0 14px;
-        border-radius: 10px;
-        color: var(--ink-2);
-        font-size: 14.5px;
-        font-weight: 500;
-        text-decoration: none;
-        transition: 0.15s;
-      }
-      .nav-item:hover { background: var(--surface-2); color: var(--ink); }
-      .nav-item.active {
-        background: var(--gold-tint);
-        color: var(--gold);
-        font-weight: 700;
-      }
-
-      .scrim { display: none; }
-
-      /* ================= Main Content ================= */
-      .main { min-width: 0; padding: 22px 26px 56px; }
-
-      /* ---------- Hero Banner (BINUSMAYA Layout) ---------- */
-      .hero-banner {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-        gap: 36px;
-        padding: 22px 24px 26px;
-        border-radius: 14px;
-        border: 1px solid var(--rule-2);
-        color: #f4f0ec;
-        background: linear-gradient(var(--banner-top) 0 128px, var(--banner-bot) 128px);
-      }
-
-      /* Digital ID Card */
-      .id-card {
-        align-self: start;
-        padding: 4px;
-        border-radius: 22px;
-        background: #ffffff;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
-      }
-      .id-card-inner { overflow: hidden; border-radius: 18px; background: #ffffff; color: #1e1917; }
-      .id-card-top {
-        position: relative;
-        height: 210px;
-        padding: 16px 20px;
-        color: #ffffff;
-        background:
-          radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0 20px, transparent 21px) 0 0 / 54px 54px,
-          radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.07) 0 20px, transparent 21px) 0 0 / 54px 54px,
-          linear-gradient(160deg, transparent 52%, rgba(229, 184, 105, 0.38)),
-          linear-gradient(135deg, #7d1b22, #381215);
-      }
-      .id-card-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; }
-      .id-crest {
-        width: 32px;
-        height: 32px;
-        display: grid;
-        place-items: center;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.15);
-        color: #e5b869;
-      }
-      .id-card-brand b { display: block; font-size: 14px; font-weight: 800; line-height: 1.15; }
-      .id-card-brand small { display: block; font-size: 11px; opacity: 0.88; }
-      .id-motto {
-        position: absolute;
-        inset: 52px 0 26px;
-        display: grid;
-        place-items: center;
-        padding: 0 24px;
-        text-align: center;
-        font-size: clamp(16px, 1.7vw, 22px);
-        font-weight: 700;
-        letter-spacing: 0.6px;
-      }
-      .id-wave {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -1px;
-        width: 100%;
-        height: 24px;
-        fill: #ffffff;
-      }
-      .id-card-bottom {
-        position: relative;
-        display: flex;
-        align-items: flex-end;
-        gap: 14px;
-        padding: 0 18px 14px;
-        margin-top: -40px;
-      }
-      .id-photo {
-        flex: none;
-        width: 94px;
-        height: 94px;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        border: 3px solid #f5e6e7;
-        border-radius: 8px;
-        background: #f5e6e7;
-        color: #8c1d24;
-      }
-      .id-details { min-width: 0; padding-top: 44px; }
-      .id-details b {
-        display: block;
-        color: #8c1d24;
-        font-size: 14px;
-        font-weight: 800;
-        text-transform: uppercase;
-        line-height: 1.25;
-      }
-      .id-details small { display: block; font-size: 11.5px; color: #544b46; line-height: 1.4; }
-      .id-details strong { display: block; font-size: 13.5px; font-weight: 700; color: #8c1d24; }
-
-      /* Right Identity Block */
-      .hero-avatar-box { position: relative; width: 128px; height: 128px; }
-      .hero-avatar {
-        width: 128px;
-        height: 128px;
-        border: 4px solid #ffffff;
-        background: #2a2421;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      }
-      .cam-btn {
-        position: absolute;
-        right: 0;
-        bottom: 2px;
-        width: 34px;
-        height: 34px;
-        display: grid;
-        place-items: center;
-        border: 2px solid var(--banner-bot);
-        border-radius: 50%;
-        background: #ffffff;
-        color: #181413;
-        cursor: pointer;
-      }
-      .cam-btn:hover { background: #f4f0ec; }
-      .cam-btn svg { width: 16px; height: 16px; }
-
-      .hero-identity h2 {
-        margin-top: 14px;
-        font-size: clamp(22px, 2.3vw, 31px);
-        font-weight: 700;
-        letter-spacing: 0.3px;
-        line-height: 1.2;
-        text-transform: uppercase;
-        color: #ffffff;
-      }
-      .hero-nip-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 8px;
-        font-size: 19px;
-        font-weight: 500;
-        font-variant-numeric: tabular-nums;
-        color: #f4f0ec;
-      }
-      .copy-btn {
-        width: 30px;
-        height: 30px;
-        display: grid;
-        place-items: center;
-        border: 0;
-        border-left: 1px solid rgba(255, 255, 255, 0.35);
-        border-radius: 0 6px 6px 0;
-        background: transparent;
-        color: #e5b869;
-        cursor: pointer;
-      }
-      .copy-btn:hover { background: rgba(255, 255, 255, 0.12); }
-      .hero-since { margin-top: 4px; font-size: 14px; color: rgba(244, 240, 236, 0.86); }
-
-      .cv-btn {
-        position: absolute;
-        right: 24px;
-        bottom: 24px;
-        height: 44px;
-        padding: 0 18px;
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        border: 0;
-        border-radius: 10px;
-        background: #ffffff;
-        color: #681c22;
-        font-size: 13.5px;
-        font-weight: 800;
-        letter-spacing: 0.4px;
-        text-transform: uppercase;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
-        cursor: pointer;
-        transition: 0.15s;
-      }
-      .cv-btn:hover { background: #f4f0ec; transform: translateY(-1px); }
-
-      /* ---------- BINUSMAYA Summary Cards ---------- */
-      .summary-card {
-        margin-top: 20px;
-        padding: 20px 22px;
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-      }
-      .summary-card > h2 {
-        margin-bottom: 14px;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--ink);
-      }
-      .summary-box {
-        border: 1px solid var(--rule-2);
-        border-radius: 10px;
-        background: var(--surface-2);
-        overflow: hidden;
-      }
-      .summary-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px 24px;
-        padding: 20px 22px;
-      }
-      .summary-item { display: flex; align-items: center; gap: 14px; min-width: 0; }
-      .item-badge {
-        flex: none;
-        width: 46px;
-        height: 46px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--surface-3);
-        border: 1px solid var(--rule-2);
-        color: var(--gold);
-      }
-      .item-badge svg { width: 21px; height: 21px; }
-      .summary-item small {
-        display: block;
-        font-size: 11.5px;
-        font-weight: 600;
-        letter-spacing: 0.4px;
-        text-transform: uppercase;
-        color: var(--ink-3);
-      }
-      .summary-item b {
-        display: block;
-        margin-top: 2px;
-        font-size: 15px;
-        font-weight: 600;
-        color: var(--ink);
-        overflow-wrap: anywhere;
-      }
-      .summary-foot {
-        display: flex;
-        justify-content: flex-end;
-        padding: 14px 22px;
-        background: var(--surface);
-        border-top: 1px solid var(--rule);
-      }
-      .summary-foot a {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: var(--gold);
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      .summary-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-      /* ---------- Sub-View Panels ---------- */
-      .panel {
-        padding: 24px 28px;
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-      }
-      .panel-head { margin-bottom: 20px; }
-      .panel-head h2 { font-size: 20px; font-weight: 700; }
-      .panel-head p { margin-top: 4px; font-size: 13.5px; color: var(--ink-3); }
-      .sub-heading { margin: 28px 0 8px; font-size: 16px; font-weight: 700; }
-
-      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      .span-2 { grid-column: 1 / -1; }
-      .field { display: flex; flex-direction: column; gap: 6px; }
-      .field > span { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-      .field input, .field select, .field textarea {
-        width: 100%;
-        padding: 10px 12px;
-        border: 1px solid var(--rule-2);
-        border-radius: 10px;
-        background: var(--surface-2);
-        color: var(--ink);
-        font-size: 14px;
-      }
-      .field input:focus, .field select:focus, .field textarea:focus {
-        outline: 2px solid var(--gold-tint);
-        border-color: var(--gold);
-      }
-      .field input[aria-invalid="true"] { border-color: var(--bad); }
-      .err { font-size: 12px; font-weight: 600; color: var(--bad); }
-
-      .panel-foot {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        margin-top: 20px;
-        padding-top: 16px;
-        border-top: 1px solid var(--rule);
-      }
-
-      /* Password Strength */
-      .pw-meter { display: flex; gap: 5px; margin-top: 2px; }
-      .pw-meter i { flex: 1; height: 4px; border-radius: 3px; background: var(--surface-3); transition: 0.2s; }
-      .pw-meter[data-level="1"] i:nth-child(-n+1) { background: var(--bad); }
-      .pw-meter[data-level="2"] i:nth-child(-n+2) { background: var(--warn); }
-      .pw-meter[data-level="3"] i:nth-child(-n+3) { background: var(--gold); }
-      .pw-meter[data-level="4"] i:nth-child(-n+4) { background: var(--good); }
-      .pw-hint { font-size: 12px; color: var(--ink-3); min-height: 16px; }
-
-      /* Work Info List */
-      .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 0; }
-      .info-grid div { padding: 14px 0; border-top: 1px solid var(--rule); }
-      .info-grid div:nth-child(-n+2) { border-top: 0; padding-top: 0; }
-      .info-grid dt { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
-      .info-grid dd { margin: 3px 0 0; font-size: 15px; font-weight: 600; }
-
-      /* Sessions */
-      .session-list { list-style: none; margin: 0; padding: 0; }
-      .session-list li {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 13px 0;
-        border-top: 1px solid var(--rule);
-      }
-      .session-list li:first-child { border-top: 0; }
-      .sess-ic {
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--surface-2);
-        border: 1px solid var(--rule-2);
-        color: var(--gold);
-      }
-      .sess-txt { flex: 1; min-width: 0; }
-      .sess-txt b { display: block; font-size: 14px; font-weight: 700; }
-      .sess-txt small { font-size: 12.5px; color: var(--ink-3); }
-      .badge-now {
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: var(--good-tint);
-        color: var(--good);
-        font-size: 12px;
-        font-weight: 700;
-      }
-      .btn-out {
-        height: 30px;
-        padding: 0 12px;
-        border: 1px solid var(--rule-2);
-        border-radius: 8px;
-        background: var(--surface-2);
-        color: var(--coral);
-        font-size: 12.5px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .btn-out:hover { background: var(--surface-3); }
-
-      /* Notification Switches */
-      .pref-list { list-style: none; margin: 0; padding: 0; }
-      .pref-list li {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 16px 0;
-        border-top: 1px solid var(--rule);
-      }
-      .pref-list li:first-child { border-top: 0; padding-top: 0; }
-      .pref-list b { display: block; font-size: 14.5px; font-weight: 700; }
-      .pref-list span { font-size: 13px; color: var(--ink-3); }
-      .switch { position: relative; flex: none; width: 44px; height: 24px; }
-      .switch input { position: absolute; inset: 0; z-index: 1; opacity: 0; margin: 0; cursor: pointer; }
-      .switch i { position: absolute; inset: 0; border-radius: 999px; background: var(--surface-3); transition: 0.2s; }
-      .switch i::after {
-        content: "";
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: var(--ink);
-        transition: transform 0.2s var(--ease);
-      }
-      .switch input:checked + i { background: var(--gold); }
-      .switch input:checked + i::after { transform: translateX(20px); background: #181413; }
-
-      /* Toasts */
-      .toast-stack { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; flex-direction: column; gap: 8px; }
-      .toast {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 11px 16px;
-        border-radius: 10px;
-        background: var(--surface-2);
-        border: 1px solid var(--rule-2);
-        color: var(--ink);
-        font-size: 13.5px;
-        box-shadow: 0 10px 26px var(--shadow);
-      }
-      .toast button { border: 0; background: none; color: var(--gold); font-weight: 700; cursor: pointer; }
-
-      /* ================= Responsive ================= */
-      @media (max-width: 1220px) {
-        .hero-banner { grid-template-columns: 1fr; gap: 22px; }
-        .hero-identity {
-          order: -1;
-          display: grid;
-          grid-template-columns: 128px minmax(0, 1fr);
-          column-gap: 22px;
-        }
-        .hero-avatar-box { grid-row: 1 / span 4; }
-        .hero-identity h2 { margin-top: 48px; }
-        .id-card { max-width: 560px; }
-        .cv-btn { position: static; justify-self: end; }
-      }
-      @media (max-width: 900px) {
-        .shell, .shell.side-hidden { display: block; }
-        .sidebar {
-          position: fixed;
-          top: var(--top-h);
-          left: 0;
-          z-index: 40;
-          transform: translateX(-100%);
-          visibility: hidden;
-          box-shadow: 12px 0 40px var(--shadow);
-        }
-        .shell.side-open .sidebar { transform: none; visibility: visible; }
-        .shell.side-open .scrim {
-          display: block;
-          position: fixed;
-          inset: var(--top-h) 0 0 0;
-          z-index: 35;
-          background: var(--scrim);
-        }
-        .back-dash span, .page-title, .top-sep { display: none; }
-        .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      }
-      @media (max-width: 680px) {
-        .topbar { padding: 0 14px; }
-        .main { padding: 14px 14px 40px; }
-        .hero-identity { display: block; }
-        .hero-identity h2 { margin-top: 14px; }
-        .summary-grid, .form-grid, .info-grid { grid-template-columns: 1fr; }
-        .info-grid div:nth-child(2) { border-top: 1px solid var(--rule); padding-top: 14px; }
-        .cv-btn { justify-self: stretch; justify-content: center; }
-      }
-    </style>
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/layout.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="../../assets/css/pages/lecturer/profile.css" />
+    <script src="../../assets/js/core/lms-storage.js"></script>
+    <script src="../../assets/js/core/theme-init.js"></script>
+    <script src="../../assets/js/core/asset-paths.js"></script>
+    <script src="../../assets/js/core/icons.js"></script>
   </head>
   <body>
-    <!-- SVG Sprite -->
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <defs>
-        <symbol id="i-grid" viewBox="0 0 24 24">
-          <g stroke="none" fill="currentColor">
-            <circle cx="5" cy="5" r="1.8" /><circle cx="12" cy="5" r="1.8" /><circle cx="19" cy="5" r="1.8" />
-            <circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" />
-            <circle cx="5" cy="19" r="1.8" /><circle cx="12" cy="19" r="1.8" /><circle cx="19" cy="19" r="1.8" />
-          </g>
-        </symbol>
-        <symbol id="i-crest" viewBox="0 0 24 24">
-          <path d="M12 2.5 4.5 5.8v5.7c0 4.8 3.2 9.1 7.5 10 4.3-.9 7.5-5.2 7.5-10V5.8L12 2.5z" />
-          <path d="M12 7v9M8.5 10.5h7" />
-        </symbol>
-        <symbol id="i-user" viewBox="0 0 24 24">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4.5 20.5c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7" />
-        </symbol>
-        <symbol id="i-home" viewBox="0 0 24 24">
-          <path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z" />
-        </symbol>
-        <symbol id="i-id" viewBox="0 0 24 24">
-          <rect x="3" y="5" width="18" height="14" rx="2.5" />
-          <circle cx="9" cy="11" r="2" />
-          <path d="M6 16c.5-1.4 1.7-2 3-2s2.5.6 3 2M14 10h4M14 14h4" />
-        </symbol>
-        <symbol id="i-briefcase" viewBox="0 0 24 24">
-          <rect x="3" y="7" width="18" height="13" rx="2.5" />
-          <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
-        </symbol>
-        <symbol id="i-shield" viewBox="0 0 24 24">
-          <path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z" />
-          <path d="m9 12 2 2 4-4" />
-        </symbol>
-        <symbol id="i-bell" viewBox="0 0 24 24">
-          <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0" />
-        </symbol>
-        <symbol id="i-lock" viewBox="0 0 24 24">
-          <rect x="4" y="11" width="16" height="10" rx="2" />
-          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-        </symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 7 9 6 9-6" />
-        </symbol>
-        <symbol id="i-phone" viewBox="0 0 24 24">
-          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-        </symbol>
-        <symbol id="i-cake" viewBox="0 0 24 24">
-          <path d="M4 20h16v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zM4 16c2 1.5 4-1.5 8 0s6-1.5 8 0M12 12V8M12 5v.01" />
-        </symbol>
-        <symbol id="i-gender" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="12" cy="10" r="3" />
-          <path d="M6.5 18c1.5-2 3.3-3 5.5-3s4 1 5.5 3" />
-        </symbol>
-        <symbol id="i-building" viewBox="0 0 24 24">
-          <path d="M4 21V5l8-2v18M12 8h8v13M4 21h16M8 9h.01M8 13h.01M8 17h.01M16 12h.01M16 16h.01" />
-        </symbol>
-        <symbol id="i-check" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9" />
-          <path d="m8.5 12 2.5 2.5 4.5-5" />
-        </symbol>
-        <symbol id="i-key" viewBox="0 0 24 24">
-          <circle cx="8" cy="15" r="4" />
-          <path d="m11 12 9-9M16 7l3 3" />
-        </symbol>
-        <symbol id="i-cal" viewBox="0 0 24 24">
-          <rect x="3" y="5" width="18" height="16" rx="2" />
-          <path d="M3 10h18M8 3v4M16 3v4" />
-        </symbol>
-        <symbol id="i-devices" viewBox="0 0 24 24">
-          <rect x="3" y="4" width="18" height="12" rx="2" />
-          <path d="M8 20h8M12 16v4" />
-        </symbol>
-        <symbol id="i-phone-device" viewBox="0 0 24 24">
-          <rect x="7" y="2" width="10" height="20" rx="2" />
-          <path d="M11 18h2" />
-        </symbol>
-        <symbol id="i-doc" viewBox="0 0 24 24">
-          <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4" />
-        </symbol>
-        <symbol id="i-camera" viewBox="0 0 24 24">
-          <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
-          <circle cx="12" cy="13" r="3.5" />
-        </symbol>
-        <symbol id="i-copy" viewBox="0 0 24 24">
-          <rect x="9" y="9" width="11" height="11" rx="2" />
-          <path d="M5 15V5a2 2 0 0 1 2-2h8" />
-        </symbol>
-        <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
-        <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></symbol>
-        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></symbol>
-        <symbol id="i-sun" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-        </symbol>
-      </defs>
-    </svg>
-
-    <!-- Top Header -->
-    <header class="topbar">
-      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-controls="sidebar" aria-expanded="true">
-        <svg class="ic"><use href="#i-grid" /></svg>
+    <header class="pf-top">
+      <button
+        type="button"
+        class="pf-menu-btn"
+        id="menuBtn"
+        aria-controls="sidebar"
+        data-i18n-attr="aria-label:pfMenu;title:pfMenu"
+      >
+        <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-grid" /></svg>
       </button>
 
-      <a class="brand" href="dashboard.html">
-      <span class="brand-crest">
-        <img class="ptik-logo" alt="STIK-PTIK" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
-        <svg class="ic" hidden><use href="#i-crest" /></svg>
-      </span>
-        <span class="brand-text">
-          <strong>STIK-PTIK</strong>
-          <small data-i18n="portalSub">Academic portal</small>
-        </span>
+      <a class="pf-brand" href="dashboard.html">
+        <img src="../../assets/images/logo.svg" alt="" width="40" height="40" />
+        <strong>STIK-PTIK</strong>
       </a>
 
-      <span class="top-sep"></span>
-      <h1 class="page-title" data-i18n="pageTitle">MY PROFILE</h1>
+      <span class="pf-sep" aria-hidden="true"></span>
+      <p class="pf-page" data-i18n="pfTitle">My profile</p>
 
-      <div class="top-tools">
-        <a class="btn-ghost back-dash" href="dashboard.html">
-          <svg class="ic"><use href="#i-back" /></svg>
-          <span data-i18n="dashboard">Dashboard</span>
+      <div class="pf-top-tools">
+        <a class="ghost-btn pf-dash" href="dashboard.html">
+          <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-back" /></svg>
+          <span data-i18n="pfDash">Dashboard</span>
         </a>
 
-        <div class="lang-pill" role="group">
-          <button type="button" class="lang-opt" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-opt" data-lang="id" aria-pressed="false">ID</button>
+        <div class="lang-toggle" role="group" data-i18n-attr="aria-label:pfLanguage">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="id">ID</button>
         </div>
 
-        <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Toggle theme">
-          <svg class="ic sun"><use href="#i-sun" /></svg>
-          <svg class="ic moon"><use href="#i-moon" /></svg>
+        <button
+          type="button"
+          class="icon-btn theme-btn"
+          id="themeBtn"
+          data-i18n-attr="aria-label:pfTheme;title:pfTheme"
+        >
+          <svg class="moon pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-moon" /></svg>
+          <svg class="sun pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-sun" /></svg>
         </button>
 
-        <div class="avatar top-avatar" data-avatar></div>
+        <div class="pf-av pf-me" data-avatar></div>
       </div>
     </header>
 
-    <!-- Shell -->
-    <div class="shell" id="shell">
-      <aside class="sidebar" id="sidebar">
-        <div class="role-card">
-          <div class="role-head">
-            <span class="role-badge"><svg class="ic"><use href="#i-user" /></svg></span>
-            <span data-i18n="roleLabel">Role</span>
+    <div class="pf-shell" id="shell">
+      <aside class="pf-side" id="sidebar">
+        <div class="pf-role">
+          <div class="pf-role-top">
+            <span class="pf-role-ic" aria-hidden="true"
+              ><svg class="pf-i"><use href="../../assets/icons/sprite.svg#i-user" /></svg
+            ></span>
+            <span data-i18n="pfRole">Role</span>
           </div>
-          <div class="role-meta">
-            <strong data-i18n="roleTitle">Academic Administrator</strong>
-            <span data-i18n="unitName">Academic Bureau</span>
+          <div class="pf-role-body">
+            <strong data-i18n="role">Academic Administrator</strong>
+            <span data-i18n="pfUnitV">Academic Bureau</span>
             <span>STIK-PTIK</span>
           </div>
         </div>
 
-        <nav class="side-nav">
-          <a class="nav-item active" href="#home" data-tab="home">
-            <svg class="ic"><use href="#i-home" /></svg>
+        <nav class="pf-nav" data-i18n-attr="aria-label:pfSections">
+          <a class="pf-link active" href="#home" data-tab="home">
+            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-home" /></svg>
             <span data-i18n="navHome">Home</span>
           </a>
-          <a class="nav-item" href="#personal" data-tab="personal">
-            <svg class="ic"><use href="#i-id" /></svg>
+          <a class="pf-link" href="#personal" data-tab="personal">
+            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-id" /></svg>
             <span data-i18n="navPersonal">Personal Information</span>
           </a>
-          <a class="nav-item" href="#work" data-tab="work">
-            <svg class="ic"><use href="#i-briefcase" /></svg>
+          <a class="pf-link" href="#work" data-tab="work">
+            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-briefcase" /></svg>
             <span data-i18n="navWork">Work Information</span>
           </a>
-          <a class="nav-item" href="#security" data-tab="security">
-            <svg class="ic"><use href="#i-shield" /></svg>
+          <a class="pf-link" href="#security" data-tab="security">
+            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-shield" /></svg>
             <span data-i18n="navSecurity">Security</span>
           </a>
-          <a class="nav-item" href="#prefs" data-tab="prefs">
-            <svg class="ic"><use href="#i-bell" /></svg>
+          <a class="pf-link" href="#prefs" data-tab="prefs">
+            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-bell" /></svg>
             <span data-i18n="navNotif">Notifications</span>
           </a>
         </nav>
 
-        <div class="side-footer">
-          <a class="nav-item" href="dashboard.html">
-            <svg class="ic"><use href="#i-back" /></svg>
-            <span data-i18n="backDash">Back to dashboard</span>
+        <div class="pf-side-foot">
+          <a class="pf-link" href="dashboard.html">
+            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-back" /></svg>
+            <span data-i18n="pfBack">Back to dashboard</span>
           </a>
+          <button type="button" class="pf-link" data-logout>
+            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-lock" /></svg>
+            <span data-i18n="logout">Log out</span>
+          </button>
         </div>
       </aside>
-      <div class="scrim" id="scrim" hidden></div>
 
-      <!-- Main Content -->
-      <main class="main">
+      <div class="pf-scrim" id="scrim" aria-hidden="true"></div>
+
+      <main class="pf-content">
         <input type="file" id="photoInput" accept="image/*" hidden />
 
-        <!-- HOME -->
-        <section class="view" id="home">
-          <div class="hero-banner">
-            <div class="id-card" aria-hidden="true">
-              <div class="id-card-inner">
-                <div class="id-card-top">
-                  <div class="id-card-brand">
-                    <span class="id-crest">
-                      <img class="ptik-logo" alt="STIK-PTIK" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
-                      <svg class="ic" hidden><use href="#i-crest" /></svg>
-                    </span>
+        <section class="pf-view" id="home">
+          <div class="pf-banner">
+            <div class="pf-idcard" aria-hidden="true">
+              <div class="pf-idin">
+                <div class="pf-idhead">
+                  <div class="pf-idbrand">
+                    <img src="../../assets/images/logo.svg" alt="" width="34" height="34" />
                     <div>
                       <b>STIK-PTIK</b>
-                      <small data-i18n="portalSub">Academic portal</small>
+                      <small data-i18n="pfCardSub">Academic portal</small>
                     </div>
                   </div>
-                  <p class="id-motto">Perguruan Tinggi Ilmu Kepolisian</p>
-                  <svg class="id-wave" viewBox="0 0 720 40" preserveAspectRatio="none">
-                    <path d="M0 40V20q20-20 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V40z" />
+                  <p class="pf-idtag">Perguruan Tinggi Ilmu Kepolisian</p>
+                  <svg class="pf-wave" viewBox="0 0 720 40" preserveAspectRatio="none">
+                    <path
+                      d="M0 40V20q20-20 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V40z"
+                    />
                   </svg>
                 </div>
-                <div class="id-card-bottom">
-                  <div class="id-photo" data-avatar></div>
-                  <div class="id-details">
-                    <b id="cardName"></b>
-                    <small id="cardNip"></small>
-                    <small data-i18n="unitName">Academic Bureau</small>
+                <div class="pf-idbody">
+                  <div class="pf-idphoto pf-av" data-avatar></div>
+                  <div class="pf-idtext">
+                    <b id="cName"></b>
+                    <small id="cNip"></small>
+                    <small data-i18n="pfUnitV">Academic Bureau</small>
                     <strong>STIK-PTIK</strong>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="hero-identity">
-              <div class="hero-avatar-box">
-                <div class="avatar hero-avatar" data-avatar></div>
-                <button type="button" class="cam-btn" id="photoBtn" title="Change photo">
-                  <svg class="ic"><use href="#i-camera" /></svg>
+            <div class="pf-who">
+              <div class="pf-photo-wrap">
+                <div class="pf-photo pf-av" data-avatar></div>
+                <button
+                  type="button"
+                  class="pf-cam"
+                  id="photoBtn"
+                  data-i18n-attr="title:pfChangePhoto;aria-label:pfChangePhoto"
+                >
+                  <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-camera" /></svg>
                 </button>
               </div>
-              <h2 id="heroName"></h2>
-              <div class="hero-nip-row">
-                <span id="heroNip"></span>
-                <button type="button" class="copy-btn" id="copyNip" title="Copy NIP">
-                  <svg class="ic"><use href="#i-copy" /></svg>
+              <h2 id="bName"></h2>
+              <div class="pf-nip">
+                <span id="bNip"></span>
+                <button
+                  type="button"
+                  class="pf-copy"
+                  id="copyNip"
+                  data-i18n-attr="title:pfCopy;aria-label:pfCopy"
+                >
+                  <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-copy" /></svg>
                 </button>
               </div>
-              <p class="hero-since">
-                <span data-i18n="memberSince">Member since</span>
-                <span id="heroSince"></span>
+              <p class="pf-since">
+                <span data-i18n="pfSince">Member since</span>
+                <span id="bSince"></span>
               </p>
             </div>
 
-            <button type="button" class="cv-btn" id="cvBtn">
-              <svg class="ic"><use href="#i-doc" /></svg>
-              <span data-i18n="generateCv">GENERATE CV</span>
+            <button type="button" class="pf-cv" id="cvBtn">
+              <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-doc" /></svg>
+              <span data-i18n="pfCv">Generate CV</span>
             </button>
           </div>
 
           <div id="homeCards"></div>
         </section>
 
-        <!-- PERSONAL INFORMATION -->
-        <section class="view" id="personal" hidden>
-          <form class="panel" id="personalForm" novalidate>
-            <div class="panel-head">
-              <h2 data-i18n="navPersonal">Personal Information</h2>
-              <p data-i18n="personalSub">Shown to students and lecturers on your profile.</p>
-            </div>
-            <div class="form-grid">
-              <label class="field span-2">
+        <section class="pf-view" id="personal" hidden>
+          <form class="pf-panel" id="personalForm" novalidate>
+            <h2 class="pf-h" data-i18n="navPersonal">Personal Information</h2>
+            <p class="pf-sub" data-i18n="pfPersonalSub">
+              Shown to students and lecturers on your profile.
+            </p>
+            <div class="pf-fields">
+              <label class="field full">
                 <span data-i18n="fName">Full name</span>
                 <input type="text" id="fName" maxlength="80" required />
-                <small class="err" id="fNameErr" hidden data-i18n="fNameErr">Enter your full name.</small>
+                <small class="field-error" id="fNameErr" hidden data-i18n="fNameErr"
+                  >Enter your full name.</small
+                >
               </label>
               <label class="field">
                 <span data-i18n="fBirthPlace">Place of birth</span>
@@ -1067,93 +228,120 @@
                 <span data-i18n="lPhone">Phone number</span>
                 <input type="tel" id="fPhone" />
               </label>
-              <label class="field span-2">
+              <label class="field full">
                 <span data-i18n="lEmail">Email</span>
                 <input type="email" id="fEmail" required />
-                <small class="err" id="fEmailErr" hidden data-i18n="fEmailErr">Enter a valid email address.</small>
+                <small class="field-error" id="fEmailErr" hidden data-i18n="fEmailErr"
+                  >Enter a valid email address.</small
+                >
               </label>
-              <label class="field span-2">
+              <label class="field full">
                 <span data-i18n="fAddress">Address</span>
                 <textarea id="fAddress" rows="3" maxlength="200"></textarea>
               </label>
             </div>
-            <div class="panel-foot">
-              <button type="button" class="btn-ghost" id="resetBtn" data-i18n="fReset">Reset</button>
-              <button type="submit" class="btn-gold" data-i18n="fSave">Save changes</button>
+            <div class="pf-actions">
+              <button type="button" class="ghost-btn" id="resetBtn" data-i18n="fReset">
+                Reset
+              </button>
+              <button type="submit" class="solid-btn" data-i18n="fSave">Save changes</button>
             </div>
           </form>
         </section>
 
-        <!-- WORK INFORMATION -->
-        <section class="view" id="work" hidden>
-          <div class="panel">
-            <div class="panel-head">
-              <h2 data-i18n="navWork">Work Information</h2>
-              <p data-i18n="workSub">Managed by the HR office. Contact them to request updates.</p>
-            </div>
-            <dl class="info-grid" id="workInfo"></dl>
+        <section class="pf-view" id="work" hidden>
+          <div class="pf-panel">
+            <h2 class="pf-h" data-i18n="navWork">Work Information</h2>
+            <p class="pf-sub" data-i18n="pfWorkSub">
+              Managed by the HR office. Contact them to change it.
+            </p>
+            <dl class="pf-info" id="workInfo"></dl>
           </div>
         </section>
 
-        <!-- SECURITY -->
-        <section class="view" id="security" hidden>
-          <div class="panel">
-            <div class="panel-head">
-              <h2 data-i18n="navSecurity">Security</h2>
-              <p data-i18n="securitySub">Update your password and manage signed-in devices.</p>
-            </div>
+        <section class="pf-view" id="security" hidden>
+          <div class="pf-panel">
+            <h2 class="pf-h" data-i18n="navSecurity">Security</h2>
+            <p class="pf-sub" data-i18n="pfSecuritySub">
+              Change your password and review signed-in devices.
+            </p>
             <form id="pwForm" novalidate>
-              <div class="form-grid">
-                <label class="field span-2">
+              <div class="pf-fields">
+                <label class="field full">
                   <span data-i18n="pCur">Current password</span>
                   <input type="password" id="curPw" autocomplete="current-password" />
-                  <small class="err" id="curPwErr" hidden data-i18n="pCurErr">Enter your current password.</small>
+                  <small class="field-error" id="curPwErr" hidden data-i18n="pCurErr"
+                    >Enter your current password.</small
+                  >
                 </label>
                 <label class="field">
                   <span data-i18n="pNew">New password</span>
                   <input type="password" id="newPw" autocomplete="new-password" />
-                  <span class="pw-meter" id="pwMeter"><i></i><i></i><i></i><i></i></span>
-                  <small class="pw-hint" id="pwHint"></small>
-                  <small class="err" id="newPwErr" hidden data-i18n="pNewErr">Use at least 8 characters with letters and numbers.</small>
+                  <span class="pf-meter" id="pwMeter"><i></i><i></i><i></i><i></i></span>
+                  <small class="pf-hint" id="pwHint"></small>
+                  <small class="field-error" id="newPwErr" hidden data-i18n="pNewErr"
+                    >Use at least 8 characters with letters and numbers.</small
+                  >
                 </label>
                 <label class="field">
                   <span data-i18n="pCfm">Confirm new password</span>
                   <input type="password" id="cfmPw" autocomplete="new-password" />
-                  <small class="err" id="cfmPwErr" hidden data-i18n="pCfmErr">Passwords do not match.</small>
+                  <small class="field-error" id="cfmPwErr" hidden data-i18n="pCfmErr"
+                    >Passwords do not match.</small
+                  >
                 </label>
               </div>
-              <div class="panel-foot">
-                <button type="submit" class="btn-gold" data-i18n="pUpdate">Update password</button>
+              <div class="pf-actions">
+                <button type="submit" class="solid-btn" data-i18n="pUpdate">
+                  Update password
+                </button>
               </div>
             </form>
-            <h3 class="sub-heading" data-i18n="sessTitle">Active sessions</h3>
-            <ul class="session-list" id="sessionList"></ul>
+            <h3 class="pf-h3" data-i18n="sessTitle">Active sessions</h3>
+            <ul class="pf-sessions" id="sessionList"></ul>
           </div>
         </section>
 
-        <!-- NOTIFICATIONS -->
-        <section class="view" id="prefs" hidden>
-          <div class="panel">
-            <div class="panel-head">
-              <h2 data-i18n="navNotif">Notifications</h2>
-              <p data-i18n="notifSub">Choose which academic alerts you want to receive.</p>
-            </div>
-            <ul class="pref-list">
+        <section class="pf-view" id="prefs" hidden>
+          <div class="pf-panel">
+            <h2 class="pf-h" data-i18n="navNotif">Notifications</h2>
+            <p class="pf-sub" data-i18n="pfNotifSub">Choose what you want to be reminded about.</p>
+            <ul class="pf-prefs">
               <li>
-                <div><b data-i18n="n1">Announcements</b><span data-i18n="n1d">Updates from the academic bureau.</span></div>
-                <label class="switch"><input type="checkbox" data-pref="announcements" /><i></i></label>
+                <div>
+                  <b data-i18n="n1">Announcements</b>
+                  <span data-i18n="n1d">News from the academic office.</span>
+                </div>
+                <label class="pf-switch"
+                  ><input type="checkbox" data-pref="announcements" /><i></i
+                ></label>
               </li>
               <li>
-                <div><b data-i18n="n2">Class reminders</b><span data-i18n="n2d">30 minutes before a scheduled session.</span></div>
-                <label class="switch"><input type="checkbox" data-pref="classes" /><i></i></label>
+                <div>
+                  <b data-i18n="n2">Class reminders</b>
+                  <span data-i18n="n2d">30 minutes before a class.</span>
+                </div>
+                <label class="pf-switch"
+                  ><input type="checkbox" data-pref="classes" /><i></i
+                ></label>
               </li>
               <li>
-                <div><b data-i18n="n3">Deadlines</b><span data-i18n="n3d">Tasks due soon or overdue.</span></div>
-                <label class="switch"><input type="checkbox" data-pref="deadlines" /><i></i></label>
+                <div>
+                  <b data-i18n="n3">Deadlines</b>
+                  <span data-i18n="n3d">Tasks that are due soon or overdue.</span>
+                </div>
+                <label class="pf-switch"
+                  ><input type="checkbox" data-pref="deadlines" /><i></i
+                ></label>
               </li>
               <li>
-                <div><b data-i18n="n4">Low attendance</b><span data-i18n="n4d">When student attendance drops below 75%.</span></div>
-                <label class="switch"><input type="checkbox" data-pref="attendance" /><i></i></label>
+                <div>
+                  <b data-i18n="n4">Low attendance</b>
+                  <span data-i18n="n4d">When students fall under the minimum.</span>
+                </div>
+                <label class="pf-switch"
+                  ><input type="checkbox" data-pref="attendance" /><i></i
+                ></label>
               </li>
             </ul>
           </div>
@@ -1163,462 +351,7 @@
 
     <div class="toast-stack" id="toasts" aria-live="polite"></div>
 
-    <script>
-      const PTIK_LOGO = "ptiklogo.png"; // Change to your image filename or relative path
-      const $ = (s, r = document) => r.querySelector(s);
-      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-      const esc = (s) =>
-        String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
-      const I18N = {
-        en: {
-          pageTitle: "MY PROFILE",
-          portalSub: "Academic portal",
-          dashboard: "Dashboard",
-          backDash: "Back to dashboard",
-          roleLabel: "Role",
-          roleTitle: "Academic Administrator",
-          unitName: "Academic Bureau",
-          navHome: "Home",
-          navPersonal: "Personal Information",
-          navWork: "Work Information",
-          navSecurity: "Security",
-          navNotif: "Notifications",
-          memberSince: "Member since",
-          copied: "NIP copied to clipboard.",
-          generateCv: "GENERATE CV",
-          cvToast: "Exporting academic CV...",
-          photoBig: "Please choose an image smaller than 2 MB.",
-          photoOk: "Profile photo updated.",
-          lBirth: "Birth information",
-          lEmail: "Email",
-          lUnit: "Unit",
-          lGender: "Gender",
-          lPhone: "Phone number",
-          lPosition: "Position",
-          lNip: "NIP",
-          lStatus: "Status",
-          lAccess: "Access",
-          lJoined: "Joined",
-          lPassword: "Password",
-          lSessions: "Active sessions",
-          lEnabled: "Enabled",
-          male: "Male",
-          female: "Female",
-          active: "Active",
-          allPrograms: "All programs (Bintara, S1–S3)",
-          yearsOld: "{n} years old",
-          enabledOf: "{n} of {m}",
-          viewMore: "View more",
-          personalSub: "Shown to students and lecturers on your profile.",
-          fName: "Full name",
-          fNameErr: "Enter your full name.",
-          fEmailErr: "Enter a valid email address.",
-          fBirthPlace: "Place of birth",
-          fDob: "Date of birth",
-          fAddress: "Address",
-          fReset: "Reset",
-          fSave: "Save changes",
-          fSaved: "Profile updated.",
-          workSub: "Managed by the HR office. Contact them to request updates.",
-          securitySub: "Update your password and manage signed-in devices.",
-          pCur: "Current password",
-          pCurErr: "Enter your current password.",
-          pNew: "New password",
-          pNewErr: "Use at least 8 characters with letters and numbers.",
-          pCfm: "Confirm new password",
-          pCfmErr: "Passwords do not match.",
-          pUpdate: "Update password",
-          pUpdated: "Password updated.",
-          s1: "Weak", s2: "Fair", s3: "Good", s4: "Strong",
-          sLabel: "Strength: {s}",
-          sessTitle: "Active sessions",
-          sessThis: "This device",
-          sessOut: "Sign out",
-          sessOutToast: "Signed out of {d}.",
-          sessNow: "Active now · Jakarta, ID",
-          sessYesterday: "Yesterday, 19:42 · Bekasi, ID",
-          sessWeek: "3 days ago · Jakarta, ID",
-          undo: "Undo",
-          notifSub: "Choose which academic alerts you want to receive.",
-          n1: "Announcements", n1d: "Updates from the academic bureau.",
-          n2: "Class reminders", n2d: "30 minutes before a scheduled session.",
-          n3: "Deadlines", n3d: "Tasks due soon or overdue.",
-          n4: "Low attendance", n4d: "When student attendance drops below 75%.",
-        },
-        id: {
-          pageTitle: "PROFIL SAYA",
-          portalSub: "Portal akademik",
-          dashboard: "Dashboard",
-          backDash: "Kembali ke dashboard",
-          roleLabel: "Peran",
-          roleTitle: "Administrator Akademik",
-          unitName: "Biro Akademik",
-          navHome: "Beranda",
-          navPersonal: "Data Pribadi",
-          navWork: "Informasi Kepegawaian",
-          navSecurity: "Keamanan",
-          navNotif: "Notifikasi",
-          memberSince: "Anggota sejak",
-          copied: "NIP berhasil disalin.",
-          generateCv: "BUAT CV",
-          cvToast: "Menyiapkan ekspor CV akademik...",
-          photoBig: "Pilih gambar di bawah 2 MB.",
-          photoOk: "Foto profil diperbarui.",
-          lBirth: "Tempat, tanggal lahir",
-          lEmail: "Email",
-          lUnit: "Unit kerja",
-          lGender: "Jenis kelamin",
-          lPhone: "Nomor telepon",
-          lPosition: "Jabatan",
-          lNip: "NIP",
-          lStatus: "Status",
-          lAccess: "Hak akses",
-          lJoined: "Bergabung",
-          lPassword: "Kata sandi",
-          lSessions: "Sesi aktif",
-          lEnabled: "Aktif",
-          male: "Laki-laki",
-          female: "Perempuan",
-          active: "Aktif",
-          allPrograms: "Semua program (Bintara, S1–S3)",
-          yearsOld: "{n} tahun",
-          enabledOf: "{n} dari {m}",
-          viewMore: "Selengkapnya",
-          personalSub: "Ditampilkan kepada mahasiswa dan dosen di profil Anda.",
-          fName: "Nama lengkap",
-          fNameErr: "Isi nama lengkap Anda.",
-          fEmailErr: "Masukkan alamat email yang valid.",
-          fBirthPlace: "Tempat lahir",
-          fDob: "Tanggal lahir",
-          fAddress: "Alamat",
-          fReset: "Atur ulang",
-          fSave: "Simpan perubahan",
-          fSaved: "Profil disimpan.",
-          workSub: "Dikelola bagian kepegawaian. Hubungi mereka untuk pembaruan.",
-          securitySub: "Ubah kata sandi dan kelola perangkat yang masuk.",
-          pCur: "Kata sandi saat ini",
-          pCurErr: "Isi kata sandi saat ini.",
-          pNew: "Kata sandi baru",
-          pNewErr: "Gunakan minimal 8 karakter berisi huruf dan angka.",
-          pCfm: "Konfirmasi kata sandi baru",
-          pCfmErr: "Kata sandi tidak cocok.",
-          pUpdate: "Perbarui kata sandi",
-          pUpdated: "Kata sandi diperbarui.",
-          s1: "Lemah", s2: "Cukup", s3: "Baik", s4: "Kuat",
-          sLabel: "Kekuatan: {s}",
-          sessTitle: "Sesi aktif",
-          sessThis: "Perangkat ini",
-          sessOut: "Keluarkan",
-          sessOutToast: "Sesi {d} dikeluarkan.",
-          sessNow: "Aktif sekarang · Jakarta, ID",
-          sessYesterday: "Kemarin, 19.42 · Bekasi, ID",
-          sessWeek: "3 hari lalu · Jakarta, ID",
-          undo: "Urungkan",
-          notifSub: "Pilih peringatan akademik yang ingin Anda terima.",
-          n1: "Pengumuman", n1d: "Kabar dari biro akademik.",
-          n2: "Pengingat kelas", n2d: "30 menit sebelum sesi kelas dimulai.",
-          n3: "Tenggat", n3d: "Tugas yang segera jatuh tempo atau terlambat.",
-          n4: "Kehadiran rendah", n4d: "Saat kehadiran mahasiswa di bawah 75%.",
-        },
-      };
-
-      let lang = localStorage.getItem("stik-lang") || "en";
-      if (!I18N[lang]) lang = "en";
-      const t = (k, vars = {}) => {
-        let s = I18N[lang][k] ?? I18N.en[k] ?? k;
-        for (const key in vars) s = s.replaceAll(`{${key}}`, vars[key]);
-        return s;
-      };
-
-      const NIP = "198507122010011003";
-      const NIP_FMT = "19850712 201001 1 003";
-      const JOINED = "2010-01-04";
-
-      let profile = {
-        name: "Dr. Rina Kartika",
-        email: "rina.kartika@stik-ptik.ac.id",
-        phone: "0812-3456-7890",
-        birthPlace: "Bandung",
-        dob: "1985-07-12",
-        gender: "f",
-        address: "Jl. Tirtayasa Raya No. 6, Kebayoran Baru, Jakarta Selatan",
-        ...JSON.parse(localStorage.getItem("stik-profile") || "{}"),
-      };
-
-      const prefs = {
-        announcements: true,
-        classes: true,
-        deadlines: true,
-        attendance: false,
-        ...JSON.parse(localStorage.getItem("stik-prefs") || "{}"),
-      };
-
-      let sessions = [
-        { id: "s1", device: "Chrome · Windows", icon: "devices", when: "sessNow", current: true },
-        { id: "s2", device: "Safari · iPhone", icon: "phone-device", when: "sessYesterday" },
-        { id: "s3", device: "Firefox · macOS", icon: "devices", when: "sessWeek" },
-      ];
-      let photo = null;
-
-      const fmtDate = (iso) =>
-        new Date(iso + "T00:00").toLocaleDateString(lang === "id" ? "id-ID" : "en-GB", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        });
-
-      const ageOf = (iso) => {
-        const b = new Date(iso + "T00:00");
-        const now = new Date();
-        let age = now.getFullYear() - b.getFullYear();
-        if (now.getMonth() < b.getMonth() || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate())) age--;
-        return age;
-      };
-
-      const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-
-      function toast(msg, action) {
-        const el = document.createElement("div");
-        el.className = "toast";
-        const span = document.createElement("span");
-        span.textContent = msg;
-        el.append(span);
-        if (action) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.textContent = action.label;
-          b.onclick = () => { action.run(); el.remove(); };
-          el.append(b);
-        }
-        $("#toasts").append(el);
-        setTimeout(() => el.remove(), 4500);
-      }
-
-      const itemHTML = (ic, label, val) => `
-        <div class="summary-item">
-          <span class="item-badge">${icon(ic)}</span>
-          <div><small>${esc(label)}</small><b>${esc(val)}</b></div>
-        </div>`;
-
-      const cardHTML = (titleKey, tab, items) => `
-        <section class="summary-card">
-          <h2>${t(titleKey)}</h2>
-          <div class="summary-box">
-            <div class="summary-grid">${items.join("")}</div>
-            <div class="summary-foot"><a href="#${tab}" data-tab="${tab}">${t("viewMore")} ${icon("next")}</a></div>
-          </div>
-        </section>`;
-
-      function renderHome() {
-        const enabled = Object.values(prefs).filter(Boolean).length;
-        $("#homeCards").innerHTML =
-          cardHTML("navPersonal", "personal", [
-            itemHTML("cake", t("lBirth"), `${profile.birthPlace}, ${fmtDate(profile.dob)} (${t("yearsOld", { n: ageOf(profile.dob) })})`),
-            itemHTML("mail", t("lEmail"), profile.email),
-            itemHTML("building", t("lUnit"), t("unitName")),
-            itemHTML("gender", t("lGender"), t(profile.gender === "m" ? "male" : "female")),
-            itemHTML("phone", t("lPhone"), profile.phone || "–"),
-            itemHTML("briefcase", t("lPosition"), t("roleTitle")),
-          ]) +
-          cardHTML("navWork", "work", [
-            itemHTML("id", t("lNip"), NIP_FMT),
-            itemHTML("check", t("lStatus"), t("active")),
-            itemHTML("key", t("lAccess"), t("allPrograms")),
-            itemHTML("cal", t("lJoined"), fmtDate(JOINED)),
-          ]) +
-          cardHTML("navSecurity", "security", [
-            itemHTML("lock", t("lPassword"), "••••••••"),
-            itemHTML("devices", t("lSessions"), String(sessions.length)),
-          ]) +
-          cardHTML("navNotif", "prefs", [
-            itemHTML("bell", t("lEnabled"), t("enabledOf", { n: enabled, m: 4 })),
-          ]);
-      }
-
-      function renderAll() {
-        document.documentElement.lang = lang;
-        $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
-        $$(".lang-opt").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-
-        $("#heroName").textContent = profile.name;
-        $("#cardName").textContent = profile.name;
-        $("#heroNip").textContent = NIP_FMT;
-        $("#cardNip").textContent = `NIP ${NIP_FMT}`;
-        $("#heroSince").textContent = fmtDate(JOINED);
-
-        $$("[data-avatar]").forEach((el) => {
-          el.innerHTML = photo ? `<img alt="" src="${photo}">` : `<svg viewBox="0 0 24 24"><use href="#i-user"/></svg>`;
-        });
-        $$(".ptik-logo").forEach((img) => {
-          img.hidden = false;
-          img.nextElementSibling.hidden = true;
-          img.src = PTIK_LOGO;
-        });
-        renderHome();
-
-        $("#workInfo").innerHTML = [
-          ["lNip", NIP_FMT],
-          ["lPosition", t("roleTitle")],
-          ["lUnit", t("unitName")],
-          ["lAccess", t("allPrograms")],
-          ["lJoined", fmtDate(JOINED)],
-          ["lStatus", t("active")],
-        ]
-          .map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`)
-          .join("");
-
-        $("#sessionList").innerHTML = sessions
-          .map(
-            (s) => `
-            <li>
-              <span class="sess-ic">${icon(s.icon)}</span>
-              <span class="sess-txt"><b>${esc(s.device)}</b><small>${esc(t(s.when))}</small></span>
-              ${s.current ? `<span class="badge-now">${t("sessThis")}</span>` : `<button type="button" class="btn-out" data-id="${s.id}">${t("sessOut")}</button>`}
-            </li>`
-          )
-          .join("");
-      }
-
-      // Theme & Language
-      $$(".lang-opt").forEach((b) =>
-        b.addEventListener("click", () => {
-          lang = b.dataset.lang;
-          localStorage.setItem("stik-lang", lang);
-          renderAll();
-        })
-      );
-      $("#themeBtn").addEventListener("click", () => {
-        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        document.documentElement.dataset.theme = next;
-        localStorage.setItem("stik-theme", next);
-      });
-
-      // Sidebar & Tabs
-      const shell = $("#shell");
-      const mobile = window.matchMedia("(max-width: 900px)");
-      $("#menuBtn").addEventListener("click", () => {
-        if (mobile.matches) shell.classList.toggle("side-open");
-        else shell.classList.toggle("side-hidden");
-      });
-      $("#scrim").addEventListener("click", () => shell.classList.remove("side-open"));
-
-      const TABS = ["home", "personal", "work", "security", "prefs"];
-      function showTab(id) {
-        if (!TABS.includes(id)) id = "home";
-        TABS.forEach((x) => ($("#" + x).hidden = x !== id));
-        $$(".nav-item[data-tab]").forEach((a) => a.classList.toggle("active", a.dataset.tab === id));
-        shell.classList.remove("side-open");
-        window.scrollTo(0, 0);
-      }
-      document.addEventListener("click", (e) => {
-        const a = e.target.closest("a[data-tab]");
-        if (!a) return;
-        e.preventDefault();
-        history.replaceState(null, "", "#" + a.dataset.tab);
-        showTab(a.dataset.tab);
-      });
-
-      // Banner Actions
-      $("#copyNip").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(NIP); } catch {}
-        toast(t("copied"));
-      });
-      $("#cvBtn").addEventListener("click", () => toast(t("cvToast")));
-      $("#photoBtn").addEventListener("click", () => $("#photoInput").click());
-      $("#photoInput").addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) return toast(t("photoBig"));
-        const r = new FileReader();
-        r.onload = () => { photo = r.result; renderAll(); toast(t("photoOk")); };
-        r.readAsDataURL(file);
-      });
-
-      // Personal Form
-      function fillForm() {
-        $("#fName").value = profile.name;
-        $("#fBirthPlace").value = profile.birthPlace;
-        $("#fDob").value = profile.dob;
-        $("#fGender").value = profile.gender;
-        $("#fPhone").value = profile.phone;
-        $("#fEmail").value = profile.email;
-        $("#fAddress").value = profile.address;
-      }
-      $("#personalForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nameOk = Boolean($("#fName").value.trim());
-        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#fEmail").value.trim());
-        $("#fNameErr").hidden = nameOk;
-        $("#fEmailErr").hidden = emailOk;
-        if (!nameOk || !emailOk) return;
-        profile = {
-          name: $("#fName").value.trim(),
-          birthPlace: $("#fBirthPlace").value.trim(),
-          dob: $("#fDob").value || profile.dob,
-          gender: $("#fGender").value,
-          phone: $("#fPhone").value.trim(),
-          email: $("#fEmail").value.trim(),
-          address: $("#fAddress").value.trim(),
-        };
-        localStorage.setItem("stik-profile", JSON.stringify(profile));
-        renderAll();
-        toast(t("fSaved"));
-      });
-      $("#resetBtn").addEventListener("click", fillForm);
-
-      // Password & Sessions
-      $("#newPw").addEventListener("input", () => {
-        const p = $("#newPw").value;
-        let s = 0;
-        if (p.length >= 8) s++;
-        if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
-        if (/\d/.test(p)) s++;
-        if (/[^A-Za-z0-9]/.test(p) || p.length >= 12) s++;
-        const lvl = p ? Math.max(s, 1) : 0;
-        $("#pwMeter").dataset.level = lvl;
-        $("#pwHint").textContent = lvl ? t("sLabel", { s: t("s" + lvl) }) : "";
-      });
-      $("#pwForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const a = Boolean($("#curPw").value);
-        const b = $("#newPw").value.length >= 8 && /[A-Za-z]/.test($("#newPw").value) && /\d/.test($("#newPw").value);
-        const c = Boolean($("#cfmPw").value) && $("#cfmPw").value === $("#newPw").value;
-        $("#curPwErr").hidden = a;
-        $("#newPwErr").hidden = b;
-        $("#cfmPwErr").hidden = c;
-        if (!(a && b && c)) return;
-        e.target.reset();
-        $("#pwMeter").dataset.level = 0;
-        $("#pwHint").textContent = "";
-        toast(t("pUpdated"));
-      });
-
-      $("#sessionList").addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-id]");
-        if (!btn) return;
-        const idx = sessions.findIndex((s) => s.id === btn.dataset.id);
-        const [removed] = sessions.splice(idx, 1);
-        renderAll();
-        toast(t("sessOutToast", { d: removed.device }), {
-          label: t("undo"),
-          run: () => { sessions.splice(idx, 0, removed); renderAll(); },
-        });
-      });
-
-      // Notification Toggles
-      $$("[data-pref]").forEach((box) => {
-        box.checked = Boolean(prefs[box.dataset.pref]);
-        box.addEventListener("change", () => {
-          prefs[box.dataset.pref] = box.checked;
-          localStorage.setItem("stik-prefs", JSON.stringify(prefs));
-          renderHome();
-        });
-      });
-
-      fillForm();
-      renderAll();
-      showTab(location.hash.slice(1));
-    </script>
+    <script src="../../assets/js/core/lms-auth.js"></script>
+    <script src="../../assets/js/pages/lecturer/profile.js"></script>
   </body>
 </html>

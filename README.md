@@ -1,79 +1,161 @@
 # STIK-PTIK Academic Portal
 
-A frontend template for a Learning Management System (LMS) dashboard, built entirely with HTML, CSS and JavaScript. No framework, no build step and no backend.
+A frontend template for a Learning Management System (LMS), built with HTML, CSS, and vanilla JavaScript. No framework, no build step, and no backend.
 
 ## Features
 
-- **Today's timetable** with a live "now" marker and a filter by program
-- **Key figures**: active students, classes today, monthly attendance and students below the minimum
-- **Attendance chart** by last 6 months, semester or custom range, with a table view and CSV export
-- **Students to follow up**: sortable list of students under 75% attendance, with a reminder button (simulated)
-- **Announcements**: create and publish, with undo
-- **Deadlines** checklist with due and overdue labels
-- **Notifications** panel
+- **Public landing** (`index.html`) with links to the lecturer dashboard
+- **Lecturer dashboard**: timetable, key figures, attendance chart, announcements, deadlines, notifications
+- **Lecturer profile** (standalone layout; shared design tokens + dedicated page CSS/JS)
 - **Two languages**: English and Bahasa Indonesia
-- **Light and dark mode**, following the system setting by default
+- **Light and dark mode**, following the system setting until the user chooses a theme
 - **Collapsible sidebar** with menu search (`Ctrl K` / `⌘K`)
 
-## Tech Stack
+## Tech stack
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) from Google Fonts
+- HTML5, CSS3, vanilla JavaScript
+- [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) (Google Fonts)
 
-## Project Structure
+## Project structure
 
 ```text
 stik-lms/
-├── assets/
-│   ├── css/
-│   │   ├── base.css
-│   │   ├── layout.css
-│   │   ├── components.css
-│   │   └── pages/lecturer/dashboard.css
-│   ├── js/
-│   │   ├── main.js                      # Shared by all pages
-│   │   └── pages/lecturer/dashboard.js  # Dashboard only
-│   └── logo.webp
+├── .gitignore
+├── index.html
+├── README.md
 ├── pages/
 │   └── lecturer/
-│       └── dashboard.html
-└── README.md
+│       ├── dashboard.html
+│       └── profile.html
+└── assets/
+    ├── icons/
+    │   └── sprite.svg                 # Shared SVG symbol sprite
+    ├── images/
+    │   └── logo.svg
+    ├── css/
+    │   ├── base.css
+    │   ├── layout.css
+    │   ├── components.css
+    │   └── pages/
+    │       ├── public/landing.css
+    │       └── lecturer/
+    │           ├── dashboard.css
+    │           └── profile.css
+    └── js/
+        ├── core/
+        │   ├── lms-storage.js         # lms-* keys + legacy migration
+        │   ├── theme-init.js          # Pre-paint theme
+        │   ├── asset-paths.js         # LmsPaths.logo(), iconsSprite()
+        │   ├── icons.js               # LmsIcons.href("i-home")
+        │   └── lms-auth.js            # Template logout (data-logout)
+        ├── main.js
+        └── pages/
+            ├── public/landing.js
+            └── lecturer/
+                ├── dashboard.js
+                └── profile.js
 ```
 
-## Getting Started
+### CSS layering
 
-1. Clone the repository.
+**Dashboard:** `base` → `layout` → `components` → `pages/lecturer/dashboard.css`
 
-   ```bash
-   git clone https://github.com/<your-username>/stik-lms.git
-   cd stik-lms
-   ```
+**Profile:** `base` → `layout` → `components` → `pages/lecturer/profile.css`
 
-2. Open `pages/lecturer/dashboard.html` in your browser. No installation is needed.
+**Landing:** `base` → `layout` → `components` → `pages/public/landing.css`
 
-## Adding a New Page
+### JavaScript layering
 
-Load `main.js` first, then the page's own script:
+| Layer | File | Role |
+|--------|------|------|
+| Core | `lms-storage.js` | Storage keys, migration, `readLang()` |
+| Core | `theme-init.js` | `data-theme` before first paint |
+| Core | `asset-paths.js` | Resolve paths from `data-assets-root` |
+| Core | `icons.js` | External sprite URLs for `<use>` |
+| Core | `lms-auth.js` | Log out → landing (`data-logout`) |
+| App | `main.js` | Dashboard shell, i18n, theme, notifications |
+| Page | `pages/.../*.js` | Page data and UI |
+
+### Script load order
+
+**`<head>`** (all pages with theming):
 
 ```html
-<script src="../../assets/js/main.js"></script>
-<script src="../../assets/js/pages/lecturer/your-page.js"></script>
+<script src="…/core/lms-storage.js"></script>
+<script src="…/core/theme-init.js"></script>
 ```
 
-In the page script, register a render function so it runs on load and when the language changes:
+**`<head>`** (dashboard + profile — icons for JS-rendered markup):
 
-```js
-pageRenderers.push(renderYourPage);
+```html
+<script src="…/core/asset-paths.js"></script>
+<script src="…/core/icons.js"></script>
 ```
 
-The new page needs the same sidebar and header markup as the dashboard.
+**`<body>`** — dashboard:
 
-## Template Notes
+```html
+<script src="…/core/lms-auth.js"></script>
+<script src="…/main.js"></script>
+<script src="…/pages/lecturer/dashboard.js"></script>
+```
 
-This is a frontend template only, so connect it to your own backend before real use.
+**`<body>`** — profile:
 
-- All data is sample data written in the JavaScript files.
-- Changes such as new announcements and checked deadlines are lost on reload. Only the language and theme are saved.
-- Sidebar links, Profile and Log out are placeholders.
+```html
+<script src="…/core/lms-auth.js"></script>
+<script src="…/pages/lecturer/profile.js"></script>
+```
+
+**`<body>`** — landing: `pages/public/landing.js` only (after head storage + theme-init).
+
+Set on `<html>`:
+
+- `data-assets-root` — `assets` or `../../assets`
+- `data-icons-sprite` — optional override for sprite path
+- `data-logout-href` — landing URL for lecturer app pages (`../../index.html`)
+
+## Getting started
+
+Use a **local static server** so external SVG sprites load correctly:
+
+```bash
+npx --yes serve .
+```
+
+- Landing: `/index.html`
+- Dashboard: `/pages/lecturer/dashboard.html`
+- Profile: `/pages/lecturer/profile.html`
+
+Opening HTML via `file://` may break external sprite references.
+
+## Icons
+
+All UI icons live in `assets/icons/sprite.svg`. HTML uses:
+
+`href="../../assets/icons/sprite.svg#i-home"`
+
+JavaScript uses `LmsIcons.href("i-home")` (requires `icons.js`).
+
+## Auth flow (template)
+
+- **Landing “Log in” / CTA** → `pages/lecturer/dashboard.html`
+- **Log out** (`data-logout` on dashboard rail and profile sidebar) → `index.html` via `LmsAuth` (no server session; demo only)
+
+## Browser storage (`lms-*`)
+
+| Key | Purpose |
+|-----|---------|
+| `lms-lang` | `en` or `id` (default **`id`** when unset) |
+| `lms-theme` | `light` or `dark`; empty = follow system until user toggles |
+| `lms-profile` | Profile form fields (JSON) |
+| `lms-notif` | Profile notification prefs (JSON) |
+
+Legacy `stik-*` keys migrate once via `lms-storage.js`.
+
+## Template notes
+
+- Sample data lives in page JavaScript files.
+- Dashboard edits reset on reload except language and theme.
+- Many nav links are placeholders.
+- Replace `assets/images/logo.svg` with your institutional mark as needed.

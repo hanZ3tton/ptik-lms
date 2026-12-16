@@ -1,7 +1,16 @@
 /* =========================================================
    profile.js: lecturer profile page (standalone, no main.js needed).
-   Handles its own language, theme, tabs and forms.
+   Load ../../core/lms-storage.js before this file.
    ========================================================= */
+
+if (typeof LmsStorage === "undefined") {
+  throw new Error("profile.js requires lms-storage.js to load first.");
+}
+if (typeof LmsIcons === "undefined") {
+  throw new Error("profile.js requires icons.js to load first.");
+}
+
+LmsStorage.migrateLegacyProfileStorage();
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -38,6 +47,7 @@ const I18N = {
     pfMenu: "Toggle menu",
     pfDash: "Dashboard",
     pfBack: "Back to dashboard",
+    logout: "Log out",
     pfLanguage: "Language",
     pfTheme: "Switch light or dark mode",
     pfSections: "Profile sections",
@@ -133,6 +143,7 @@ const I18N = {
     pfMenu: "Buka atau tutup menu",
     pfDash: "Dashboard",
     pfBack: "Kembali ke dashboard",
+    logout: "Keluar",
     pfLanguage: "Bahasa",
     pfTheme: "Ganti mode terang atau gelap",
     pfSections: "Bagian profil",
@@ -225,10 +236,9 @@ const I18N = {
   },
 };
 
-// The shared language key is a guess: change LANG_KEY if main.js stores it under another name.
-const LANG_KEY = "lms-lang";
-let lang = store.get(LANG_KEY, "en");
-if (!I18N[lang]) lang = "en";
+const { KEYS } = LmsStorage;
+let lang = LmsStorage.readLang();
+if (!I18N[lang]) lang = "id";
 
 const t = (key, vars = {}) => {
   let s = I18N[lang][key] ?? I18N.en[key] ?? key;
@@ -286,7 +296,8 @@ function ageOf(iso) {
   return before ? age - 1 : age;
 }
 
-const icon = (name) => `<svg class="pf-i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const icon = (name) =>
+  `<svg class="pf-i" aria-hidden="true"><use href="${LmsIcons.href(name)}"/></svg>`;
 const genderLabel = () => t(profile.gender === "m" ? "male" : "female");
 
 let toastCount = 0;
@@ -372,7 +383,7 @@ function renderAvatars() {
   $$("[data-avatar]").forEach((el) => {
     el.innerHTML = photo
       ? `<img alt="" src="${photo}">`
-      : `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>`;
+      : `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="${LmsIcons.href("i-user")}"/></svg>`;
   });
 }
 
@@ -423,6 +434,7 @@ function renderAll() {
     }),
   );
   $$(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  syncThemeButton();
   document.title = `${t("pfTitle")} – STIK-PTIK`;
   renderIdentity();
   renderAvatars();
@@ -437,14 +449,26 @@ function renderAll() {
 $$(".lang-btn").forEach((b) =>
   b.addEventListener("click", () => {
     lang = b.dataset.lang;
-    store.set(LANG_KEY, lang);
+    store.set(KEYS.lang, lang);
     renderAll();
   }),
 );
-$("#themeBtn").addEventListener("click", () => {
+const themeBtn = $("#themeBtn");
+function syncThemeButton() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+}
+themeBtn.addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme !== "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  store.set("lms-theme", dark ? "dark" : "light");
+  store.set(KEYS.theme, dark ? "dark" : "light");
+  syncThemeButton();
+});
+
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+  if (store.get(KEYS.theme, "")) return;
+  document.documentElement.dataset.theme = e.matches ? "dark" : "light";
+  syncThemeButton();
 });
 
 /* ---------- Sidebar + tabs ---------- */
@@ -631,6 +655,10 @@ $$("[data-pref]").forEach((box) => {
 });
 
 /* ---------- Boot ---------- */
+
+if (typeof LmsAuth !== "undefined") {
+  LmsAuth.bindLogout("[data-logout]");
+}
 
 fillForm();
 renderAll();

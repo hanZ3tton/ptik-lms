@@ -126,6 +126,15 @@
 .pf-dash {
   height: 38px;
 }
+.pf-dash .pf-i {
+  width: 15px;
+  height: 15px;
+}
+.pf-top .icon-btn .pf-i {
+  width: 18px;
+  height: 18px;
+  stroke: var(--ink-2);
+}
 a.ghost-btn,
 a.solid-btn {
   text-decoration: none;
@@ -250,6 +259,16 @@ a.solid-btn {
 }
 .pf-link svg {
   flex: none;
+}
+button.pf-link {
+  width: calc(100% - 24px);
+  margin-right: 24px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
 }
 
 .pf-scrim {

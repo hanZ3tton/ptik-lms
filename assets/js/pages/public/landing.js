@@ -70,7 +70,18 @@ const TEXT = {
   },
 };
 
-let lang = localStorage.getItem("lms-lang") === "en" ? "en" : "id";
+if (typeof LmsStorage !== "undefined") {
+  LmsStorage.migrateLegacyProfileStorage();
+}
+/** Default `id` when unset — matches `index.html` and `main.js`. */
+const readLang = () =>
+  typeof LmsStorage !== "undefined"
+    ? LmsStorage.readLang()
+    : (() => {
+        const saved = localStorage.getItem("lms-lang");
+        return saved === "en" || saved === "id" ? saved : "id";
+      })();
+let lang = readLang();
 
 const $$ = (sel) => document.querySelectorAll(sel);
 
@@ -94,12 +105,31 @@ $$("[data-lang]").forEach((btn) =>
   }),
 );
 
-document.querySelector("#themeBtn").addEventListener("click", () => {
-  const root = document.documentElement;
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("lms-theme", root.dataset.theme);
-});
+const themeBtn = document.querySelector("#themeBtn");
+const themeStorageKey =
+  typeof LmsStorage !== "undefined" ? LmsStorage.KEYS.theme : "lms-theme";
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem(themeStorageKey, root.dataset.theme);
+  });
+}
 
 $$("[data-dashboard]").forEach((a) => (a.href = DASHBOARD_URL));
+
+const loginBtn = document.querySelector("#loginBtn");
+if (loginBtn) loginBtn.href = DASHBOARD_URL;
+
+window
+  .matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener("change", (e) => {
+    try {
+      if (localStorage.getItem(themeStorageKey)) return;
+    } catch (err) {
+      return;
+    }
+    document.documentElement.dataset.theme = e.matches ? "dark" : "light";
+  });
 
 render();

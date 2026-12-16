@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-label="STIK-PTIK">
+  <path
+    fill="#86281d"
+    d="M22 3 6 8v8c0 9.2 6.8 16.8 16 18.5C31.2 32.8 38 25.2 38 16V8Z"
+  />
+  <path
+    fill="none"
+    stroke="#fbf4ef"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="m16 18 4 4 8-8"
+  />
+</svg>

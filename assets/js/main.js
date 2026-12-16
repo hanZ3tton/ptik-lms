@@ -89,7 +89,21 @@ const I18N = {
   },
 };
 
-let lang = localStorage.getItem("lms-lang") === "id" ? "id" : "en";
+if (typeof LmsStorage !== "undefined") {
+  LmsStorage.migrateLegacyProfileStorage();
+}
+/** Default `id` when unset — matches `index.html` and `landing.js`. */
+const readLang = () =>
+  typeof LmsStorage !== "undefined"
+    ? LmsStorage.readLang()
+    : (() => {
+        const saved = localStorage.getItem("lms-lang");
+        return saved === "en" || saved === "id" ? saved : "id";
+      })();
+let lang = readLang();
+
+const themeKey = () =>
+  typeof LmsStorage !== "undefined" ? LmsStorage.KEYS.theme : "lms-theme";
 
 /** Translate a key, filling {placeholders}. */
 function t(key, vars = {}) {
@@ -321,11 +335,16 @@ function applyStaticText() {
 
 const layout = $(".layout");
 const panelButton = $(".panel-btn");
+const menuSearch = $("#menuSearch");
+const nav = $("#nav");
 const smallScreen = window.matchMedia("(max-width: 720px)");
 
-if (smallScreen.matches) layout.classList.add("rail-hidden");
+if (layout && panelButton && smallScreen.matches) {
+  layout.classList.add("rail-hidden");
+}
 
 function syncPanelButton() {
+  if (!layout || !panelButton) return;
   const key = layout.classList.contains("rail-hidden")
     ? "expandSidebar"
     : "collapseSidebar";
@@ -337,31 +356,35 @@ function syncPanelButton() {
   );
 }
 
-panelButton.addEventListener("click", () => {
-  layout.classList.toggle("rail-hidden");
-  syncPanelButton();
-});
-
-// On phones, tapping outside the open menu closes it.
-document.addEventListener("click", (e) => {
-  if (
-    smallScreen.matches &&
-    !layout.classList.contains("rail-hidden") &&
-    !e.target.closest(".rail, .panel-btn")
-  ) {
-    layout.classList.add("rail-hidden");
+if (layout && panelButton) {
+  panelButton.addEventListener("click", () => {
+    layout.classList.toggle("rail-hidden");
     syncPanelButton();
-  }
-});
+  });
+
+  // On phones, tapping outside the open menu closes it.
+  document.addEventListener("click", (e) => {
+    if (
+      smallScreen.matches &&
+      !layout.classList.contains("rail-hidden") &&
+      !e.target.closest(".rail, .panel-btn")
+    ) {
+      layout.classList.add("rail-hidden");
+      syncPanelButton();
+    }
+  });
+}
 
 function renderMenu() {
+  const navGroups = $("#navGroups");
+  if (!navGroups) return;
   const openBefore = $$(".nav-group.open").map((g) => g.dataset.index);
-  $("#navGroups").innerHTML = MENU.map(
+  navGroups.innerHTML = MENU.map(
     (g, i) => `
         <div class="nav-group" data-index="${i}" data-label="${esc(L(g.label))}">
           <button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="sub-${i}">
-            <svg aria-hidden="true"><use href="#${g.icon}"/></svg>
-            <span>${esc(L(g.label))}</span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            <svg aria-hidden="true"><use href="${LmsIcons.href(g.icon)}"/></svg>
+            <span>${esc(L(g.label))}</span><svg class="chev" aria-hidden="true"><use href="${LmsIcons.href("i-chevron")}"/></svg>
           </button>
           <div class="subnav" id="sub-${i}"><div>
             ${g.items.map((item) => `<a href="#" data-item="${esc(L(item))}" tabindex="-1">${esc(L(item))}</a>`).join("")}
@@ -374,7 +397,7 @@ function renderMenu() {
     );
     if (openBefore.includes(group.dataset.index)) setGroupOpen(group, true);
   });
-  if (menuSearch.value) filterMenu();
+  if (menuSearch?.value) filterMenu();
 }
 
 function setGroupOpen(group, open) {
@@ -383,13 +406,14 @@ function setGroupOpen(group, open) {
   $$(".subnav a", group).forEach((a) => (a.tabIndex = open ? 0 : -1));
 }
 
-$("#nav").addEventListener("click", (e) => {
-  if (e.target.closest("a")) e.preventDefault();
-});
-
-const menuSearch = $("#menuSearch");
+if (nav) {
+  nav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) e.preventDefault();
+  });
+}
 
 function filterMenu() {
+  if (!menuSearch) return;
   const q = menuSearch.value.trim().toLowerCase();
   let anyVisible = false;
 
@@ -419,21 +443,31 @@ function filterMenu() {
     if (show) anyVisible = true;
   });
 
-  $("#navEmpty").hidden = anyVisible;
-  $("#navEmpty").textContent = t("noMenu", { q: menuSearch.value });
+  const navEmpty = $("#navEmpty");
+  if (navEmpty) {
+    navEmpty.hidden = anyVisible;
+    navEmpty.textContent = t("noMenu", { q: menuSearch.value });
+  }
 }
 
-menuSearch.addEventListener("input", filterMenu);
-menuSearch.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    menuSearch.value = "";
-    filterMenu();
-    menuSearch.blur();
-  }
-});
+if (menuSearch) {
+  menuSearch.addEventListener("input", filterMenu);
+  menuSearch.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      menuSearch.value = "";
+      filterMenu();
+      menuSearch.blur();
+    }
+  });
+}
 
 document.addEventListener("keydown", (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+  if (
+    (e.metaKey || e.ctrlKey) &&
+    e.key.toLowerCase() === "k" &&
+    layout &&
+    menuSearch
+  ) {
     e.preventDefault();
     layout.classList.remove("rail-hidden");
     syncPanelButton();
@@ -441,8 +475,10 @@ document.addEventListener("keydown", (e) => {
     menuSearch.select();
   }
 });
-if (!/Mac|iPhone|iPad/.test(navigator.platform))
-  $(".search-kbd").textContent = "Ctrl K";
+const searchKbd = $(".search-kbd");
+if (searchKbd && !/Mac|iPhone|iPad|iPod/.test(navigator.platform)) {
+  searchKbd.textContent = "Ctrl K";
+}
 
 /* =========================================================
        Header: date, language, notifications
@@ -452,31 +488,37 @@ $$(".lang-btn").forEach((btn) =>
   btn.addEventListener("click", () => setLanguage(btn.dataset.lang)),
 );
 
-/* Theme (light / dark). The initial theme is set in <head> before first paint. */
+/* Theme (light / dark). Initial theme: theme-init.js in <head>. */
 const themeBtn = $("#themeBtn");
 const isDark = () => document.documentElement.dataset.theme === "dark";
 
 function syncThemeButton() {
+  if (!themeBtn) return;
   const label = t(isDark() ? "toLight" : "toDark");
   themeBtn.setAttribute("aria-label", label);
   themeBtn.setAttribute("title", label);
   themeBtn.setAttribute("aria-pressed", String(isDark()));
 }
 
-themeBtn.addEventListener("click", () => {
-  document.documentElement.dataset.theme = isDark() ? "light" : "dark";
-  localStorage.setItem("lms-theme", document.documentElement.dataset.theme);
-  syncThemeButton();
-});
-
-// Follow the system setting until the user picks a theme here.
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", (e) => {
-    if (localStorage.getItem("lms-theme")) return;
-    document.documentElement.dataset.theme = e.matches ? "dark" : "light";
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    document.documentElement.dataset.theme = isDark() ? "light" : "dark";
+    localStorage.setItem(themeKey(), document.documentElement.dataset.theme);
     syncThemeButton();
   });
+
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (e) => {
+      try {
+        if (localStorage.getItem(themeKey())) return;
+      } catch (err) {
+        return;
+      }
+      document.documentElement.dataset.theme = e.matches ? "dark" : "light";
+      syncThemeButton();
+    });
+}
 
 function setLanguage(next) {
   if (next === lang) return;
@@ -498,13 +540,17 @@ function renderHeader() {
 }
 
 function renderNotifications() {
+  const notifBadge = $("#notifBadge");
+  const notifBtnEl = $("#notifBtn");
+  const notifList = $("#notifList");
+  if (!notifBadge || !notifBtnEl || !notifList) return;
   const unread = notifications.filter((n) => n.unread).length;
-  $("#notifBadge").textContent = unread || "";
-  $("#notifBtn").setAttribute(
+  notifBadge.textContent = unread || "";
+  notifBtnEl.setAttribute(
     "aria-label",
     unread ? t("notificationsUnread", { n: unread }) : t("notifications"),
   );
-  $("#notifList").innerHTML = notifications
+  notifList.innerHTML = notifications
     .map(
       (n) => `
         <li class="${n.unread ? "unread" : ""}"><span class="dot"></span><div>${esc(L(n.text))}<time>${esc(L(n.time))}</time></div></li>`,
@@ -515,25 +561,35 @@ function renderNotifications() {
 const notifBtn = $("#notifBtn");
 const notifPanel = $("#notifPanel");
 function setNotifOpen(open) {
+  if (!notifPanel || !notifBtn) return;
   notifPanel.hidden = !open;
   notifBtn.setAttribute("aria-expanded", String(open));
 }
-notifBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  setNotifOpen(notifPanel.hidden);
-});
-notifPanel.addEventListener("click", (e) => e.stopPropagation());
-document.addEventListener("click", () => setNotifOpen(false));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !notifPanel.hidden) {
-    setNotifOpen(false);
-    notifBtn.focus();
-  }
-});
-$("#markRead").addEventListener("click", () => {
-  notifications.forEach((n) => (n.unread = false));
-  renderNotifications();
-});
+if (notifBtn && notifPanel) {
+  notifBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setNotifOpen(notifPanel.hidden);
+  });
+  notifPanel.addEventListener("click", (e) => e.stopPropagation());
+  document.addEventListener("click", () => setNotifOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !notifPanel.hidden) {
+      setNotifOpen(false);
+      notifBtn.focus();
+    }
+  });
+}
+const markRead = $("#markRead");
+if (markRead) {
+  markRead.addEventListener("click", () => {
+    notifications.forEach((n) => (n.unread = false));
+    renderNotifications();
+  });
+}
+
+if (typeof LmsAuth !== "undefined") {
+  LmsAuth.bindLogout("[data-logout]");
+}
 
 /* =========================================================
        Boot
