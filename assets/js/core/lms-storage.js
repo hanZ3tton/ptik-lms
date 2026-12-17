@@ -9,6 +9,7 @@
     theme: "lms-theme",
     profile: "lms-profile",
     notif: "lms-notif",
+    rememberedUser: "lms-remembered-user",
   };
 
   const LEGACY = {
@@ -16,6 +17,9 @@
     "stik-theme": KEYS.theme,
     "stik-profile": KEYS.profile,
     "stik-prefs": KEYS.notif,
+    lang: KEYS.lang,
+    theme: KEYS.theme,
+    rememberedUser: KEYS.rememberedUser,
   };
 
   /** Copy legacy `stik-*` values into `lms-*` when the new key is empty. */

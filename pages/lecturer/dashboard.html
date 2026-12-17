@@ -1,10 +1,10 @@
 <!doctype html>
 <html
-    lang="en"
-    data-assets-root="../../assets"
-    data-icons-sprite="../../assets/icons/sprite.svg"
-    data-logout-href="../../index.html"
-  >
+  lang="en"
+  data-assets-root="../../assets"
+  data-icons-sprite="../../assets/icons/sprite.svg"
+  data-logout-href="../../index.html"
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -68,18 +68,24 @@
 
         <nav class="nav" id="nav" data-i18n-attr="aria-label:mainNav">
           <a href="#" class="nav-link active" aria-current="page">
-            <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-home" /></svg>
+            <svg aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-home" />
+            </svg>
             <span data-i18n="dashboard">Dashboard</span>
           </a>
           <!-- Groups are rendered from MENU in main.js -->
           <div id="navGroups"></div>
           <div class="nav-split"></div>
           <a href="#" class="nav-link">
-            <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-clip" /></svg>
+            <svg aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-clip" />
+            </svg>
             <span data-i18n="reference">Reference</span>
           </a>
           <a href="#" class="nav-link">
-            <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-link" /></svg>
+            <svg aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-link" />
+            </svg>
             <span data-i18n="link">Link</span>
           </a>
           <p class="nav-empty" id="navEmpty" hidden></p>
@@ -87,7 +93,9 @@
 
         <div class="rail-user">
           <div class="avatar" data-i18n-attr="aria-label:profilePhoto">
-            <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-user" /></svg>
+            <svg aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-user" />
+            </svg>
           </div>
           <div class="rail-user-text">
             <strong data-i18n="fullName">Full Name</strong>
@@ -97,7 +105,13 @@
             <a href="profile.html" class="text-btn" data-i18n="profile">
               Profile
             </a>
-            <button type="button" class="text-btn" id="logoutBtn" data-logout data-i18n="logout">
+            <button
+              type="button"
+              class="text-btn"
+              id="logoutBtn"
+              data-logout
+              data-i18n="logout"
+            >
               Log out
             </button>
           </div>
@@ -113,7 +127,9 @@
             aria-controls="rail"
             data-i18n-attr="aria-label:collapseSidebar;title:collapseSidebar"
           >
-            <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-panel" /></svg>
+            <svg aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-panel" />
+            </svg>
           </button>
           <div class="head-title">
             <h1 id="todayTitle"></h1>
@@ -145,8 +161,12 @@
               </button>
             </div>
             <button class="icon-btn theme-btn" id="themeBtn" type="button">
-              <svg class="moon" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-moon" /></svg>
-              <svg class="sun" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-sun" /></svg>
+              <svg class="moon" aria-hidden="true">
+                <use href="../../assets/icons/sprite.svg#i-moon" />
+              </svg>
+              <svg class="sun" aria-hidden="true">
+                <use href="../../assets/icons/sprite.svg#i-sun" />
+              </svg>
             </button>
             <div class="notif">
               <button
@@ -156,7 +176,9 @@
                 aria-expanded="false"
                 aria-controls="notifPanel"
               >
-                <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-bell" /></svg>
+                <svg aria-hidden="true">
+                  <use href="../../assets/icons/sprite.svg#i-bell" />
+                </svg>
                 <span class="badge" id="notifBadge"></span>
               </button>
               <div class="notif-panel" id="notifPanel" hidden>
@@ -208,11 +230,15 @@
               <h2 id="attTitle" data-i18n="attendancePct">Attendance</h2>
               <div class="panel-tools">
                 <button type="button" class="ghost-btn" id="exportBtn">
-                  <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-download" /></svg>
+                  <svg aria-hidden="true">
+                    <use href="../../assets/icons/sprite.svg#i-download" />
+                  </svg>
                   <span data-i18n="export">Export</span>
                 </button>
                 <button type="button" class="ghost-btn" id="exportRawBtn">
-                  <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-download" /></svg>
+                  <svg aria-hidden="true">
+                    <use href="../../assets/icons/sprite.svg#i-download" />
+                  </svg>
                   <span data-i18n="exportRaw">Export raw data</span>
                 </button>
               </div>
@@ -222,7 +248,9 @@
               <label class="select">
                 <span class="sr-only" data-i18n="program">Program</span>
                 <select id="programSelect"></select>
-                <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-chevron" /></svg>
+                <svg aria-hidden="true">
+                  <use href="../../assets/icons/sprite.svg#i-chevron" />
+                </svg>
               </label>
               <div
                 class="seg"
@@ -309,7 +337,9 @@
             <div class="panel-head">
               <h2 id="annHeading" data-i18n="announcements">Announcements</h2>
               <button type="button" class="ghost-btn" id="newAnnouncementBtn">
-                <svg aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-plus" /></svg>
+                <svg aria-hidden="true">
+                  <use href="../../assets/icons/sprite.svg#i-plus" />
+                </svg>
                 <span data-i18n="newShort">New</span>
               </button>
             </div>

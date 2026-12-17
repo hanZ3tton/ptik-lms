@@ -1,10 +1,10 @@
 <!doctype html>
 <html
-    lang="en"
-    data-assets-root="../../assets"
-    data-icons-sprite="../../assets/icons/sprite.svg"
-    data-logout-href="../../index.html"
-  >
+  lang="en"
+  data-assets-root="../../assets"
+  data-icons-sprite="../../assets/icons/sprite.svg"
+  data-logout-href="../../index.html"
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,7 +33,9 @@
         aria-controls="sidebar"
         data-i18n-attr="aria-label:pfMenu;title:pfMenu"
       >
-        <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-grid" /></svg>
+        <svg class="pf-i" aria-hidden="true">
+          <use href="../../assets/icons/sprite.svg#i-grid" />
+        </svg>
       </button>
 
       <a class="pf-brand" href="dashboard.html">
@@ -46,11 +48,17 @@
 
       <div class="pf-top-tools">
         <a class="ghost-btn pf-dash" href="dashboard.html">
-          <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-back" /></svg>
+          <svg class="pf-i" aria-hidden="true">
+            <use href="../../assets/icons/sprite.svg#i-back" />
+          </svg>
           <span data-i18n="pfDash">Dashboard</span>
         </a>
 
-        <div class="lang-toggle" role="group" data-i18n-attr="aria-label:pfLanguage">
+        <div
+          class="lang-toggle"
+          role="group"
+          data-i18n-attr="aria-label:pfLanguage"
+        >
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="id">ID</button>
         </div>
@@ -61,8 +69,12 @@
           id="themeBtn"
           data-i18n-attr="aria-label:pfTheme;title:pfTheme"
         >
-          <svg class="moon pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-moon" /></svg>
-          <svg class="sun pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-sun" /></svg>
+          <svg class="moon pf-i" aria-hidden="true">
+            <use href="../../assets/icons/sprite.svg#i-moon" />
+          </svg>
+          <svg class="sun pf-i" aria-hidden="true">
+            <use href="../../assets/icons/sprite.svg#i-sun" />
+          </svg>
         </button>
 
         <div class="pf-av pf-me" data-avatar></div>
@@ -74,7 +86,8 @@
         <div class="pf-role">
           <div class="pf-role-top">
             <span class="pf-role-ic" aria-hidden="true"
-              ><svg class="pf-i"><use href="../../assets/icons/sprite.svg#i-user" /></svg
+              ><svg class="pf-i">
+                <use href="../../assets/icons/sprite.svg#i-user" /></svg
             ></span>
             <span data-i18n="pfRole">Role</span>
           </div>
@@ -87,34 +100,48 @@
 
         <nav class="pf-nav" data-i18n-attr="aria-label:pfSections">
           <a class="pf-link active" href="#home" data-tab="home">
-            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-home" /></svg>
+            <svg class="pf-i" aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-home" />
+            </svg>
             <span data-i18n="navHome">Home</span>
           </a>
           <a class="pf-link" href="#personal" data-tab="personal">
-            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-id" /></svg>
+            <svg class="pf-i" aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-id" />
+            </svg>
             <span data-i18n="navPersonal">Personal Information</span>
           </a>
           <a class="pf-link" href="#work" data-tab="work">
-            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-briefcase" /></svg>
+            <svg class="pf-i" aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-briefcase" />
+            </svg>
             <span data-i18n="navWork">Work Information</span>
           </a>
           <a class="pf-link" href="#security" data-tab="security">
-            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-shield" /></svg>
+            <svg class="pf-i" aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-shield" />
+            </svg>
             <span data-i18n="navSecurity">Security</span>
           </a>
           <a class="pf-link" href="#prefs" data-tab="prefs">
-            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-bell" /></svg>
+            <svg class="pf-i" aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-bell" />
+            </svg>
             <span data-i18n="navNotif">Notifications</span>
           </a>
         </nav>
 
         <div class="pf-side-foot">
           <a class="pf-link" href="dashboard.html">
-            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-back" /></svg>
+            <svg class="pf-i" aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-back" />
+            </svg>
             <span data-i18n="pfBack">Back to dashboard</span>
           </a>
           <button type="button" class="pf-link" data-logout>
-            <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-lock" /></svg>
+            <svg class="pf-i" aria-hidden="true">
+              <use href="../../assets/icons/sprite.svg#i-lock" />
+            </svg>
             <span data-i18n="logout">Log out</span>
           </button>
         </div>
@@ -131,14 +158,23 @@
               <div class="pf-idin">
                 <div class="pf-idhead">
                   <div class="pf-idbrand">
-                    <img src="../../assets/images/logo.svg" alt="" width="34" height="34" />
+                    <img
+                      src="../../assets/images/logo.svg"
+                      alt=""
+                      width="34"
+                      height="34"
+                    />
                     <div>
                       <b>STIK-PTIK</b>
                       <small data-i18n="pfCardSub">Academic portal</small>
                     </div>
                   </div>
                   <p class="pf-idtag">Perguruan Tinggi Ilmu Kepolisian</p>
-                  <svg class="pf-wave" viewBox="0 0 720 40" preserveAspectRatio="none">
+                  <svg
+                    class="pf-wave"
+                    viewBox="0 0 720 40"
+                    preserveAspectRatio="none"
+                  >
                     <path
                       d="M0 40V20q20-20 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V40z"
                     />
@@ -165,7 +201,9 @@
                   id="photoBtn"
                   data-i18n-attr="title:pfChangePhoto;aria-label:pfChangePhoto"
                 >
-                  <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-camera" /></svg>
+                  <svg class="pf-i" aria-hidden="true">
+                    <use href="../../assets/icons/sprite.svg#i-camera" />
+                  </svg>
                 </button>
               </div>
               <h2 id="bName"></h2>
@@ -177,7 +215,9 @@
                   id="copyNip"
                   data-i18n-attr="title:pfCopy;aria-label:pfCopy"
                 >
-                  <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-copy" /></svg>
+                  <svg class="pf-i" aria-hidden="true">
+                    <use href="../../assets/icons/sprite.svg#i-copy" />
+                  </svg>
                 </button>
               </div>
               <p class="pf-since">
@@ -187,7 +227,9 @@
             </div>
 
             <button type="button" class="pf-cv" id="cvBtn">
-              <svg class="pf-i" aria-hidden="true"><use href="../../assets/icons/sprite.svg#i-doc" /></svg>
+              <svg class="pf-i" aria-hidden="true">
+                <use href="../../assets/icons/sprite.svg#i-doc" />
+              </svg>
               <span data-i18n="pfCv">Generate CV</span>
             </button>
           </div>
@@ -205,7 +247,11 @@
               <label class="field full">
                 <span data-i18n="fName">Full name</span>
                 <input type="text" id="fName" maxlength="80" required />
-                <small class="field-error" id="fNameErr" hidden data-i18n="fNameErr"
+                <small
+                  class="field-error"
+                  id="fNameErr"
+                  hidden
+                  data-i18n="fNameErr"
                   >Enter your full name.</small
                 >
               </label>
@@ -231,7 +277,11 @@
               <label class="field full">
                 <span data-i18n="lEmail">Email</span>
                 <input type="email" id="fEmail" required />
-                <small class="field-error" id="fEmailErr" hidden data-i18n="fEmailErr"
+                <small
+                  class="field-error"
+                  id="fEmailErr"
+                  hidden
+                  data-i18n="fEmailErr"
                   >Enter a valid email address.</small
                 >
               </label>
@@ -241,10 +291,17 @@
               </label>
             </div>
             <div class="pf-actions">
-              <button type="button" class="ghost-btn" id="resetBtn" data-i18n="fReset">
+              <button
+                type="button"
+                class="ghost-btn"
+                id="resetBtn"
+                data-i18n="fReset"
+              >
                 Reset
               </button>
-              <button type="submit" class="solid-btn" data-i18n="fSave">Save changes</button>
+              <button type="submit" class="solid-btn" data-i18n="fSave">
+                Save changes
+              </button>
             </div>
           </form>
         </section>
@@ -269,24 +326,50 @@
               <div class="pf-fields">
                 <label class="field full">
                   <span data-i18n="pCur">Current password</span>
-                  <input type="password" id="curPw" autocomplete="current-password" />
-                  <small class="field-error" id="curPwErr" hidden data-i18n="pCurErr"
+                  <input
+                    type="password"
+                    id="curPw"
+                    autocomplete="current-password"
+                  />
+                  <small
+                    class="field-error"
+                    id="curPwErr"
+                    hidden
+                    data-i18n="pCurErr"
                     >Enter your current password.</small
                   >
                 </label>
                 <label class="field">
                   <span data-i18n="pNew">New password</span>
-                  <input type="password" id="newPw" autocomplete="new-password" />
-                  <span class="pf-meter" id="pwMeter"><i></i><i></i><i></i><i></i></span>
+                  <input
+                    type="password"
+                    id="newPw"
+                    autocomplete="new-password"
+                  />
+                  <span class="pf-meter" id="pwMeter"
+                    ><i></i><i></i><i></i><i></i
+                  ></span>
                   <small class="pf-hint" id="pwHint"></small>
-                  <small class="field-error" id="newPwErr" hidden data-i18n="pNewErr"
+                  <small
+                    class="field-error"
+                    id="newPwErr"
+                    hidden
+                    data-i18n="pNewErr"
                     >Use at least 8 characters with letters and numbers.</small
                   >
                 </label>
                 <label class="field">
                   <span data-i18n="pCfm">Confirm new password</span>
-                  <input type="password" id="cfmPw" autocomplete="new-password" />
-                  <small class="field-error" id="cfmPwErr" hidden data-i18n="pCfmErr"
+                  <input
+                    type="password"
+                    id="cfmPw"
+                    autocomplete="new-password"
+                  />
+                  <small
+                    class="field-error"
+                    id="cfmPwErr"
+                    hidden
+                    data-i18n="pCfmErr"
                     >Passwords do not match.</small
                   >
                 </label>
@@ -305,7 +388,9 @@
         <section class="pf-view" id="prefs" hidden>
           <div class="pf-panel">
             <h2 class="pf-h" data-i18n="navNotif">Notifications</h2>
-            <p class="pf-sub" data-i18n="pfNotifSub">Choose what you want to be reminded about.</p>
+            <p class="pf-sub" data-i18n="pfNotifSub">
+              Choose what you want to be reminded about.
+            </p>
             <ul class="pf-prefs">
               <li>
                 <div>
@@ -328,7 +413,9 @@
               <li>
                 <div>
                   <b data-i18n="n3">Deadlines</b>
-                  <span data-i18n="n3d">Tasks that are due soon or overdue.</span>
+                  <span data-i18n="n3d"
+                    >Tasks that are due soon or overdue.</span
+                  >
                 </div>
                 <label class="pf-switch"
                   ><input type="checkbox" data-pref="deadlines" /><i></i
@@ -337,7 +424,9 @@
               <li>
                 <div>
                   <b data-i18n="n4">Low attendance</b>
-                  <span data-i18n="n4d">When students fall under the minimum.</span>
+                  <span data-i18n="n4d"
+                    >When students fall under the minimum.</span
+                  >
                 </div>
                 <label class="pf-switch"
                   ><input type="checkbox" data-pref="attendance" /><i></i

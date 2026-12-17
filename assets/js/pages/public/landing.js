@@ -1,7 +1,8 @@
 /* Landing page. */
 
-// Change this if your dashboard file is somewhere else.
+// Change these if your routes move.
 const DASHBOARD_URL = "pages/lecturer/dashboard.html";
+const LOGIN_URL = "pages/auth/login.html";
 
 const TEXT = {
   en: {
@@ -119,7 +120,7 @@ if (themeBtn) {
 $$("[data-dashboard]").forEach((a) => (a.href = DASHBOARD_URL));
 
 const loginBtn = document.querySelector("#loginBtn");
-if (loginBtn) loginBtn.href = DASHBOARD_URL;
+if (loginBtn) loginBtn.href = LOGIN_URL;
 
 window
   .matchMedia("(prefers-color-scheme: dark)")
